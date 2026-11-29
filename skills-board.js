@@ -211,7 +211,7 @@ const PODS = [
     used: [['ballthrow', "The camera software that tracks the ball in flight. It's the step I'm on now, and I'm learning as I go."]] },
   { id: 'kalman', zone: 'sense', ref: 'U10', part: 'Motion sensor on a breakout board', skill: 'Kalman filtering', status: 'build', rect: [504, 529, 104, 82], led: [612, 534], draw: drawBreakout,
     used: [['ballthrow', 'Predicting where the ball will land from the first few frames, so the catcher gets a head start. In the build now.']] },
-  { id: 'matlab', zone: 'sense', ref: 'U11', part: 'Precision signal chip', skill: 'MATLAB', status: 'build', rect: [384, 550, 98, 56], led: [488, 556], draw: () => tsop(405, 562, 70, 36, 8) + etch(440, 580, ['MATLAB'], 60, 30, 11) + T(392, 584, 'U11', 9, {}),
+  { id: 'matlab', zone: 'sense', ref: 'U11', part: 'Precision signal chip', skill: 'MATLAB Simscape', status: 'build', rect: [384, 550, 98, 56], led: [488, 556], draw: () => tsop(405, 562, 70, 36, 8) + etch(440, 580, ['MATLAB', 'SIMSCAPE'], 60, 30, 11) + T(392, 584, 'U11', 9, {}),
     used: [['ballthrow', 'Used it to check the catch and speed maths before sizing the drivetrain. Still learning it as I go.']] },
   { id: 'steppers', zone: 'motion', ref: 'M2–M3', part: 'Stepper drivers with heatsinks', skill: 'Closed-loop steppers and belt drives', status: 'done', rect: [70, 514, 186, 148], led: [262, 520], draw: drawSteppers,
     used: [['ballthrow', 'The belt-driven gantry on V-Slot rails. The one-axis prototype already moves on command.']] },

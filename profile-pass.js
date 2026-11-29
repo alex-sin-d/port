@@ -12,13 +12,17 @@ const FIELDS = [
   ['Gate', 'Western University'],
   ['Boarding', 'Summer 2027 internships']
 ];
-const ABOUT = "I'm a CS student headed into Ivey, and I like the space where the two meet: building the thing, then figuring out how to sell it. I've always started things, from a mobile detailing business in Saskatoon to Ballthrow.";
+const ABOUT = [
+  "I'm a second-year Computer Science student at Western with AEO status at Ivey. I've always enjoyed building things, but over time I've become just as interested in figuring out what's worth building, who it's for, and how to turn it into a business.",
+  "I've always started things, from a mobile detailing business in Saskatoon to now developing my own hardware venture, Ballthrow.",
+  "For Summer 2027, I'm looking for opportunities where I can bring technical thinking to business problems, work with people I can learn from and take ownership of something meaningful."
+];
 const EXP = [
   { org: 'Western Accelerator', when: 'Winter 2027 cohort', role: 'Ballthrow, founder', text: 'A golf sim, but for football. Working toward a first automatic catch by February.', go: 'ftmotion', link: 'Ballthrow' },
-  { org: 'Western AI', when: 'Sep 2026 to now', role: 'Director', text: "Planning DataQuest 2026, Western AI's flagship hackathon, and reaching out to sponsors." },
-  { org: 'Western USC', when: 'Apr 2026 to now', role: 'Product Strategy & UX Advisor', text: "My orientation app is the reference build for the USC's official student app. I review what 247 Labs ships against it and run student focus groups.", go: 'usc', link: 'Western USC' },
-  { org: 'OPL Tour', when: 'Nov 2025 to Aug 2026', role: 'Product Analyst', text: 'Co-built the weekly reporting for 35 padel and pickleball facilities, then took pricing and court changes to the owners.', go: 'opl', link: 'OPL Tour' },
-  { org: 'Tech for Social Impact', when: 'Sept 2025 to May 2026', role: 'Director of Finance', text: 'Ran outreach and follow-up on the sponsorship pipeline for a student club that builds free software for nonprofits. I kept partner conversations moving and the exec team current on where funding stood.' },
+  { org: 'Western AI', when: 'Sep 2026 to now', role: 'Director of Flagship', text: "Planning DataQuest 2026, Western AI's flagship hackathon, including event coordination and sponsorship outreach." },
+  { org: 'Western USC', when: 'Apr 2026 to now', role: 'Product Strategy & UX Advisor', text: "My independently built orientation app became the reference build for the USC's student app initiative. I review feature implementations from 247 Labs and run student focus groups.", go: 'usc', link: 'Western USC' },
+  { org: 'OPL Tour', when: 'Nov 2025 to Aug 2026', role: 'Product Analyst', text: 'Co-developed a commercial analytics system for 35 padel and pickleball facilities, presenting pricing, court allocation and programming recommendations directly to facility owners.', go: 'opl', link: 'OPL Tour' },
+  { org: 'Tech for Social Impact', when: 'Sept 2025 to May 2026', role: 'Director of Finance', text: 'Managed sponsorship outreach and follow-ups for a student club that builds free software for nonprofits, maintaining partner relationships and keeping the executive team informed on funding progress.' },
   { org: 'Sin Mobile Car Detailing', when: 'May 2023 to Feb 2025', role: 'Founder and operator', text: 'Founded a mobile detailing business in Saskatoon that earned $12,000 profit per season across 90+ vehicle details. Tiered pricing and Excel cost tracking kept material costs under 25% of revenue.' }
 ];
 
@@ -51,7 +55,7 @@ const CSS = `
 .pp-close { position: absolute; top: -54px; right: -6px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
   background: none; color: #f2e6cc; cursor: pointer; transition: transform .45s var(--spring), color .3s; }
 .pp-close:hover { color: #d9a13b; transform: rotate(90deg) scale(1.08); }
-.pp-card { position: relative; height: 560px; perspective: 2200px; }
+.pp-card { position: relative; height: min(624px, 86vh); perspective: 2200px; }
 .pp-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1s var(--inout); }
 .pp-overlay.is-flipped .pp-inner { transform: rotateY(180deg); }
 .pp-card.is-turning .pp-inner { animation: ppLift 1s var(--inout); }
@@ -64,14 +68,15 @@ const CSS = `
 .pp-route { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; letter-spacing: .18em; }
 .pp-front { display: grid; grid-template-columns: minmax(0,1fr) 196px; }
 .pp-main { display: grid; grid-template-rows: auto minmax(0,1fr); min-width: 0; }
-.pp-body { display: grid; grid-template-columns: 196px minmax(0,1fr); gap: 26px 30px; align-content: center; padding: 30px 32px; }
+.pp-body { display: grid; grid-template-columns: 196px minmax(0,1fr); gap: 22px 30px; align-content: safe center; overflow-y: auto; padding: 28px 32px; }
 .pp-photo { width: 196px; height: 252px; border-radius: 8px; object-fit: cover; background: #d9c8a3; filter: sepia(.14) saturate(.92) contrast(1.03);
   box-shadow: 0 0 0 1px rgba(33,19,11,.12), 0 6px 14px rgba(33,19,11,.18); }
 .pp-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 26px; align-content: start; margin: 0; }
 .pp-fields div { min-width: 0; }
 .pp-fields dt { font-weight: 600; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--brown); }
 .pp-fields dd { margin: 4px 0 0; font-weight: 600; font-size: 16.5px; line-height: 1.25; }
-.pp-about { grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.55; color: #3b2a1c; text-wrap: pretty; }
+.pp-about { grid-column: 1 / -1; display: grid; gap: 8px; margin: 0; font-size: 16px; line-height: 1.55; color: #3b2a1c; text-wrap: pretty; }
+.pp-about p { margin: 0; }
 .pp-stub { position: relative; display: grid; align-content: space-between; gap: 14px; padding: 26px 22px 22px; border-left: 2px dashed rgba(33,19,11,.3); background: var(--stub); }
 .pp-stub::before, .pp-stub::after { content: ''; position: absolute; left: -13px; width: 24px; height: 24px; border-radius: 50%; background: #120c08; }
 .pp-stub::before { top: -12px; } .pp-stub::after { bottom: -12px; }
@@ -150,7 +155,7 @@ function overlayHtml() {
               <div class="pp-body">
                 <img class="pp-photo" src="${photoUrl()}" alt="Alex Sindhwani" />
                 <dl class="pp-fields">${fields}</dl>
-                <p class="pp-about">${esc(ABOUT)}</p>
+                <div class="pp-about">${ABOUT.map(a => `<p>${esc(a)}</p>`).join('')}</div>
               </div>
             </div>
             <div class="pp-stub">
