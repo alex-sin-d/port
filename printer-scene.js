@@ -1,12 +1,12 @@
 import * as THREE from 'https://unpkg.com/three@0.184.0/build/three.module.js';
 
-const C = { bg: 0x140d09, walnut: 0x3a2416, leather: 0x7a4a2c, forest: 0x2f5a3c, sage: 0x86a67c, cream: 0xf2e6cc, bone: 0xcdbf9f, ochre: 0xd9a13b, terra: 0xc4673a, plate: 0x241812, ink: 0x120c08, shell: 0x221c18, purple: 0x5b2d82, manila: 0xe6cf98 };
+const C = { bg: 0x140d09, walnut: 0x3a2416, leather: 0x7a4a2c, caramel: 0x9c6b3e, forest: 0x2f5a3c, sage: 0x86a67c, cream: 0xf2e6cc, bone: 0xcdbf9f, ochre: 0xd9a13b, terra: 0xc4673a, plate: 0x241812, ink: 0x120c08, shell: 0x221c18, purple: 0x5b2d82, manila: 0xe6cf98 };
 const W = 5, D = 5, BT = 1.06, FOV = 32, TANH = Math.tan((FOV / 2) * Math.PI / 180), LH = .02, TOTAL = 51, NB = 48, FEED = .26, TRAVEL = .42;
 const OBJ = [
   { id: 'ftmotion', name: 'Ballthrow', x: -1.25, z: -.95 }, { id: 'usc', name: 'Western USC', x: 0, z: -.95 }, { id: 'cases', name: 'Case Competitions', x: 1.4, z: -.95 },
-  { id: 'profile', name: 'Profile', x: -1.4, z: .95 }, { id: 'opl', name: 'OPL Tour', x: 0, z: .95 }, { id: 'skills', name: 'Technical Skills', x: 1.4, z: .95 }
+  { id: 'profile', name: 'Profile', x: -1.4, z: .95 }, { id: 'opl', name: 'OPL Tour', sub: 'Product Analyst', x: 0, z: .95 }, { id: 'skills', name: 'Technical Skills', x: 1.4, z: .95 }
 ];
-const PORTRAIT = { ftmotion: [-.98, -1.42], usc: [.98, -1.42], cases: [-.98, -.1], profile: [.98, -.1], opl: [-.98, 1.22], skills: [.98, 1.22] };
+const PORTRAIT = { ftmotion: [-.98, -1.42], usc: [.98, -1.42], opl: [-.98, -.1], cases: [.98, -.1], profile: [-.98, 1.22], skills: [.98, 1.22] };
 const FOCUS = { usc: { el: .84, d: 5.2 }, ftmotion: { el: .6, d: 5.6, az: .3 }, cases: { el: .95, d: 5.2 }, profile: { el: 1.02, d: 5.4, az: .1 }, opl: { el: .88, d: 5.6 }, skills: { el: 1.0, d: 5.0 } };
 const SERIF = '"Young Serif", serif', SANS = '"Hanken Grotesk", sans-serif';
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -114,7 +114,11 @@ const plateTex = () => tex(512, 512, g => {
   for (let x = 32; x < 512; x += 32) { g.beginPath(); g.moveTo(x, 14); g.lineTo(x, 498); g.moveTo(14, x); g.lineTo(498, x); g.stroke(); }
   g.strokeStyle = 'rgba(242,230,204,.26)'; g.lineWidth = 3; g.strokeRect(14, 14, 484, 484);
 });
-const labelTex = name => tex(512, 96, g => { g.fillStyle = '#f2e6cc'; g.font = '400 46px ' + SERIF; g.fillText(name, 256, 50); });
+const LABEL_Y = sub => sub ? 112 : 50, LABEL_H = sub => sub ? 150 : 96; // a job title sits above the name, so the name stays in line with the others
+const labelTex = (name, sub) => tex(512, LABEL_H(sub), g => {
+  if (sub) { g.fillStyle = '#e6b85a'; g.font = '600 30px ' + SANS; sp(g, '4px'); g.fillText(sub.toUpperCase(), 256, 54); sp(g, '0px'); }
+  g.fillStyle = '#f2e6cc'; g.font = '400 46px ' + SERIF; g.fillText(name, 256, LABEL_Y(sub));
+});
 const passTex = () => tex(640, 256, g => {
   g.fillStyle = '#f2e6cc'; g.fillRect(0, 0, 640, 256); g.fillStyle = '#c4673a'; g.fillRect(0, 0, 640, 54);
   g.textAlign = 'left'; g.fillStyle = '#fff7e8'; g.font = '700 22px ' + SANS; sp(g, '5px'); g.fillText('BOARDING PASS', 26, 29); sp(g, '0px');
@@ -202,7 +206,7 @@ function buildPass(T) { // Profile: the boarding pass on its own. It lifts on ho
   return { g, update(o) { bp.position.y = .012 + .06 * o.hov + .3 * o.foc; bp.rotation.x = .1 * o.hov + .42 * o.foc; bp.rotation.z = -.05 * o.foc; } };
 }
 function buildCase(T) {
-  const g = new THREE.Group(), le = M(C.leather), dk = M(C.walnut), oc = M(C.ochre), cr = M(C.cream), ma = M(C.manila);
+  const g = new THREE.Group(), le = M(C.caramel), dk = M(C.walnut), oc = M(C.ochre), cr = M(C.cream), ma = M(C.manila);
   add(g, rbox(1.04, .2, .7, .05), le, 0, .1, 0); [-.36, .36].forEach(x => add(g, box(.07, .204, .704), dk, x, .1, 0));
   add(g, box(.92, .02, .58), cr, 0, .2, 0); add(g, box(.84, .016, .5), ma, -.02, .214, .01, 0, .06, 0); add(g, box(.22, .016, .08), ma, -.28, .214, -.27, 0, .06, 0);
   add(g, box(.8, .014, .46), cr, .03, .228, .02, 0, -.08, 0);
@@ -364,7 +368,7 @@ export async function createPrinterScene(host, root, cb = {}, opts = {}) {
   const hitM = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }), hits = [];
   const objs = OBJ.map(o => {
     const grp = new THREE.Group(), mark = new THREE.Group(), built = builders[o.id](T); printer.add(grp, mark); grp.add(built.g);
-    const lab = new THREE.Mesh(new THREE.PlaneGeometry(1.4, .2625), new THREE.MeshBasicMaterial({ map: labelTex(o.name), transparent: true, depthWrite: false, opacity: 0 })); lab.rotation.x = -Math.PI / 2; mark.add(lab);
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(1.4, LABEL_H(o.sub) / 512 * 1.4), new THREE.MeshBasicMaterial({ map: labelTex(o.name, o.sub), transparent: true, depthWrite: false, opacity: 0 })); lab.rotation.x = -Math.PI / 2; lab.position.z = -(LABEL_Y(o.sub) - LABEL_H(o.sub) / 2 - 2) * 1.4 / 512; mark.add(lab); // the name lands where every other name sits
     const ul = new THREE.Mesh(new THREE.PlaneGeometry(.6, .012), new THREE.MeshBasicMaterial({ color: C.cream, transparent: true, depthWrite: false, opacity: 0 })); ul.rotation.x = -Math.PI / 2; ul.position.z = .15; mark.add(ul);
     const hit = new THREE.Mesh(box(1.3, 1.0, 1.5), hitM); hit.position.set(0, .5, .2); hit.userData.id = o.id; grp.add(hit); hits.push(hit);
     return { ...o, lx: o.x, lz: o.z, grp, mark, lab, ul, update: built.update, hov: 0, foc: 0, hint: root.querySelector(`[data-obj-hint="${o.id}"]`), hintAt: new THREE.Vector3() };
