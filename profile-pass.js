@@ -14,11 +14,11 @@ const FIELDS = [
 ];
 const ABOUT = [
   "I'm a second-year Computer Science student at Western with AEO status at Ivey. I've always enjoyed building things, but over time I've become just as interested in figuring out what's worth building, who it's for, and how to turn it into a business.",
-  "I've always started things, from a mobile detailing business in Saskatoon to now developing my own hardware venture, Ballthrow.",
+  "I've always started things, from a mobile detailing business in Saskatoon to now developing my own hardware venture, ballThrow.",
   "For Summer 2027, I'm looking for opportunities where I can bring technical thinking to business problems, work with people I can learn from and take ownership of something meaningful."
 ];
 const EXP = [
-  { org: 'Western Accelerator', when: 'Winter 2027 cohort', role: 'Ballthrow, founder', text: 'A golf sim, but for football. Working toward a first automatic catch by February.', go: 'ftmotion', link: 'Ballthrow' },
+  { org: 'Western Accelerator', when: 'Winter 2027 cohort', role: 'ballThrow, founder', text: 'A golf sim, but for football. Working toward a first automatic catch by February.', go: 'ftmotion', link: 'ballThrow' },
   { org: 'Western AI', when: 'Sep 2026 to now', role: 'Director of Flagship', text: "Planning DataQuest 2026, Western AI's flagship hackathon, including event coordination and sponsorship outreach." },
   { org: 'Western USC', when: 'Apr 2026 to now', role: 'Product Strategy & UX Advisor', text: "My independently built orientation app became the reference build for the USC's student app initiative. I review feature implementations from 247 Labs and run student focus groups.", go: 'usc', link: 'Western USC' },
   { org: 'OPL Tour', when: 'Nov 2025 to Aug 2026', role: 'Product Analyst', text: 'Co-developed a commercial analytics system for 35 padel and pickleball facilities, presenting pricing, court allocation and programming recommendations directly to facility owners.', go: 'opl', link: 'OPL Tour' },

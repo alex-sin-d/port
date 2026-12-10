@@ -3,7 +3,7 @@ import * as THREE from 'https://unpkg.com/three@0.184.0/build/three.module.js';
 const C = { bg: 0x140d09, walnut: 0x3a2416, leather: 0x7a4a2c, caramel: 0x9c6b3e, forest: 0x2f5a3c, sage: 0x86a67c, cream: 0xf2e6cc, bone: 0xcdbf9f, ochre: 0xd9a13b, terra: 0xc4673a, plate: 0x241812, ink: 0x120c08, shell: 0x221c18, purple: 0x5b2d82, manila: 0xe6cf98 };
 const W = 5, D = 5, BT = 1.06, FOV = 32, TANH = Math.tan((FOV / 2) * Math.PI / 180), LH = .02, TOTAL = 51, NB = 48, FEED = .26, TRAVEL = .42;
 const OBJ = [
-  { id: 'ftmotion', name: 'Ballthrow', x: -1.25, z: -.95 }, { id: 'usc', name: 'Western USC', x: 0, z: -.95 }, { id: 'cases', name: 'Case Competitions', x: 1.4, z: -.95 },
+  { id: 'ftmotion', name: 'ballThrow', x: -1.25, z: -.95 }, { id: 'usc', name: 'Western USC', x: 0, z: -.95 }, { id: 'cases', name: 'Case Competitions', x: 1.4, z: -.95 },
   { id: 'profile', name: 'Profile', x: -1.4, z: .95 }, { id: 'opl', name: 'OPL Tour', sub: 'Product Analyst', x: 0, z: .95 }, { id: 'skills', name: 'Technical Skills', x: 1.4, z: .95 }
 ];
 const PORTRAIT = { ftmotion: [-.98, -1.42], usc: [.98, -1.42], opl: [-.98, -.1], cases: [.98, -.1], profile: [-.98, 1.22], skills: [.98, 1.22] };
@@ -131,7 +131,7 @@ const passTex = () => tex(640, 256, g => {
 });
 const tagTex = () => tex(320, 120, g => { g.fillStyle = '#f2e6cc'; g.fillRect(0, 0, 320, 120); g.strokeStyle = '#3a2416'; g.lineWidth = 4; g.strokeRect(10, 10, 300, 100); g.fillStyle = '#21130b'; g.font = '400 50px ' + SERIF; g.fillText('OPL Tour', 160, 64); });
 
-// the desk plaque that stands in front of the Ballthrow print
+// the desk plaque that stands in front of the ballThrow print
 const plaqueTex = () => tex(640, 272, g => {
   g.fillStyle = '#f2e6cc'; g.fillRect(0, 0, 640, 272);
   g.strokeStyle = '#5b2d82'; g.lineWidth = 12; g.strokeRect(10, 10, 620, 252); g.lineWidth = 2; g.strokeRect(26, 26, 588, 220);

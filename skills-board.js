@@ -1,5 +1,5 @@
 // Technical skills as a circuit board: a custom carrier board built around the Raspberry Pi Pico 2 W
-// that runs Ballthrow. Every clickable part is one skill. Board units are 0.1 mm (1000 x 700 = 100 x 70 mm).
+// that runs ballThrow. Every clickable part is one skill. Board units are 0.1 mm (1000 x 700 = 100 x 70 mm).
 
 const SANS = "'Hanken Grotesk', system-ui, sans-serif", SERIF = "'Young Serif', Georgia, serif";
 const SILK = '#ece2c8', ETCH = '#a6a29a';
@@ -169,7 +169,7 @@ function drawStandoff() {
 
 // ---------- skills ----------
 const PROJ = {
-  ballthrow: { name: 'Ballthrow', go: 'ftmotion' }, usc: { name: 'Western USC', go: 'usc' }, opl: { name: 'OPL Tour', go: 'opl' },
+  ballthrow: { name: 'ballThrow', go: 'ftmotion' }, usc: { name: 'Western USC', go: 'usc' }, opl: { name: 'OPL Tour', go: 'opl' },
   cases: { name: 'Case Competitions', go: 'cases' }, course: { name: 'Coursework' }, design: { name: 'Design' }
 };
 const SWITCHES = [
@@ -184,13 +184,13 @@ const ZONES = [['core', 'Core'], ['compute', 'Compute'], ['data', 'Data'], ['web
 
 const PODS = [
   { id: 'pico', zone: 'core', ref: 'M1', part: 'Raspberry Pi Pico 2 W', skill: 'Raspberry Pi Pico 2W', status: 'done', rect: [226, 230, 534, 240], led: [300, 428], draw: drawPico,
-    used: [['ballthrow', 'The controller in Ballthrow. It drives the steppers, takes moves from the vision system and already runs the one-axis prototype.']] },
+    used: [['ballthrow', 'The controller in ballThrow. It drives the steppers, takes moves from the vision system and already runs the one-axis prototype.']] },
   { id: 'python', zone: 'core', ref: 'U1', part: 'RP2350 microcontroller', skill: 'Python', status: 'done', rect: [410, 305, 90, 90], led: [506, 318], draw: () => qfn(420, 315, 70) + etch(455, 350, ['PYTHON', 'RP2350'], 58, 58, 12.5),
     used: [['opl', 'Cleaning and checking booking and payment exports before they went into the weekly reports.'], ['course', 'Programming and data work across my CS courses.']] },
   { id: 'java', zone: 'compute', ref: 'U2', part: 'Main processor', skill: 'Java', status: 'done', rect: [70, 58, 126, 126], led: [200, 66], draw: () => qfp(88, 76, 90, 14) + etch(133, 121, ['JAVA', 'ASX·J17'], 74, 74, 17) + T(96, 50, 'U2', 10, {}),
     used: [['course', 'CS 1027 (Computer Science Fundamentals II) and CS 2210 (Data Structures and Algorithms): object-oriented programming, data structures and algorithms, all in Java.']] },
   { id: 'mcp', zone: 'web', ref: 'U3', part: 'USB bridge chip', skill: 'MCP server and Claude skills', status: 'build', rect: [220, 63, 116, 116], led: [342, 68], draw: () => qfp(238, 81, 80, 12) + etch(278, 121, ['MCP', 'BALLTHROW'], 68, 68, 11) + T(246, 55, 'U3', 10, {}),
-    used: [['ballthrow', "In the build now. A small MCP server I'm writing so Claude can read Ballthrow's real throw logs, parts costs and accelerator milestones, plus three skills for the jobs I keep doing by hand: the weekly test report, the accelerator update and a red-team check. Claude Code writes the first draft, but I review every result and restructure it from there, because on data this complex I've learned Claude gets things wrong, so nothing goes out until I've checked it."]] },
+    used: [['ballthrow', "In the build now. A small MCP server I'm writing so Claude can read ballThrow's real throw logs, parts costs and accelerator milestones, plus three skills for the jobs I keep doing by hand: the weekly test report, the accelerator update and a red-team check. Claude Code writes the first draft, but I review every result and restructure it from there, because on data this complex I've learned Claude gets things wrong, so nothing goes out until I've checked it."]] },
   { id: 'c', zone: 'compute', ref: 'U4', part: '8-pin chip in a socket', skill: 'C', status: 'build', rect: [374, 64, 102, 122], led: [494, 70], draw: () => drawDip() + T(392, 58, 'U4', 10, {}),
     used: [['course', "Learning it this term in CS 2211 (Software Tools and Systems Programming): labs in C on Western's Linux servers. Still in progress."]] },
   { id: 'ml', zone: 'compute', ref: 'U5', part: 'Accelerator chip in a socket', skill: 'Machine learning', status: 'build', rect: [514, 50, 138, 138], led: [662, 72], draw: () => drawZif() + T(532, 47, 'U5', 10, {}),
@@ -233,7 +233,7 @@ const PODS = [
   { id: 'discovery', zone: 'biz', mod: 1, ref: 'MK1', part: 'Microphone', skill: 'Customer discovery', status: 'done', hx: 37, hy: 37, top: -37, pdx: 0, draw: mic, lab: 'CUSTOMER DISCOVERY',
     used: [['ballthrow', '19 interviews with players and home golf-sim owners that moved the target market.'], ['usc', 'Built the orientation app around what about 35 students told me.']] },
   { id: 'fin', zone: 'biz', mod: 1, ref: 'U13', part: 'Main processor', skill: 'Accounting and budgeting', status: 'done', hx: 57, hy: 57, top: -57, pdx: 0, draw: finChip, lab: 'ACCOUNTING · BUDGETS',
-    used: [['cases', 'Our $426K pilot budget for Pitch the Future, which came in $74K under the $500K cap.'], ['ballthrow', 'The budget for Ballthrow, which I built in Excel.'], ['course', 'BUS 2257 (Accounting and Business Analysis) this term: preparing an income statement, a statement of changes in equity and a balance sheet, then using them in case-style questions.']] },
+    used: [['cases', 'Our $426K pilot budget for Pitch the Future, which came in $74K under the $500K cap.'], ['ballthrow', 'The budget for ballThrow, which I built in Excel.'], ['course', 'BUS 2257 (Accounting and Business Analysis) this term: preparing an income statement, a statement of changes in equity and a balance sheet, then using them in case-style questions.']] },
   { id: 'sens', zone: 'biz', mod: 1, ref: 'SW1', part: 'DIP switch bank', skill: 'Sensitivity testing', status: 'done', hx: 52, hy: 31, top: -31, pdx: 0, draw: dipBank, lab: 'SENSITIVITY TESTING',
     used: [['cases', "Showed Pitch the Future's budget still held if build hours ran a third over plan, and stress-tested TD's debt coverage if rent doubled."]] },
   { id: 'pricing', zone: 'biz', mod: 1, ref: 'RV1', part: 'Trimmer potentiometer', skill: 'Pricing analysis', status: 'done', hx: 34, hy: 34, top: -34, pdx: 0, draw: trimmer, lab: 'PRICING ANALYSIS',
@@ -524,7 +524,7 @@ const nDone = PODS.filter(p => p.status === 'done').length, nBuild = PODS.length
 function cardDefault() {
   return `<div class="skc"><div class="skc-top"><span>Datasheet</span><span>AS-1</span></div><div class="skc-body">
     <div class="skc-part">Pick a part</div><div class="skc-name">Every part is a skill</div>
-    <p>Tap any part to see where I've used it. The main board holds the technical tools, and the black module plugged into it holds analysis and strategy. A green light means I've used it in finished work. Amber means I'm using it right now and still learning, in Ballthrow or this term's courses.</p>
+    <p>Tap any part to see where I've used it. The main board holds the technical tools, and the black module plugged into it holds analysis and strategy. A green light means I've used it in finished work. Amber means I'm using it right now and still learning, in ballThrow or this term's courses.</p>
     <p>Or switch on a project above to light up everything it runs on.</p>
     <div class="stats"><span>${PODS.length} parts</span><span><i class="done-c"></i>${nDone} green</span><span><i class="build-c"></i>${nBuild} amber</span></div></div></div>`;
 }
