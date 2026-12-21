@@ -10,19 +10,21 @@ const FIELDS = [
   ['From', 'Saskatoon · YXE'],
   ['To', 'London, ON · YXU'],
   ['Gate', 'Western University'],
-  ['Boarding', 'Summer 2027 internships']
+  ['Boarding', 'Summer 2027 internships'],
+  ['Connections', 'LinkedIn', 'https://www.linkedin.com/in/alex-sindhwani-a6b690382/'],
+  ['Carry-on', 'GitHub', 'https://github.com/alex-sin-d']
 ];
 const ABOUT = [
   "I'm a second-year Computer Science student at Western with AEO status at Ivey. I've always enjoyed building things, but over time I've become just as interested in figuring out what's worth building, who it's for, and how to turn it into a business.",
   "I've always started things, from a mobile detailing business in Saskatoon to now developing my own hardware venture, ballThrow.",
-  "For Summer 2027, I'm looking for opportunities where I can bring technical thinking to business problems, work with people I can learn from and take ownership of something meaningful."
+  "For Summer 2027, I'm looking for somewhere I can bring technical thinking to business problems, take real ownership of something, learn from good people and have a really fun time doing it :)"
 ];
 const EXP = [
   { org: 'Western Accelerator', when: 'Winter 2027 cohort', role: 'ballThrow, founder', text: 'A golf sim, but for football. Working toward a first automatic catch by February.', go: 'ftmotion', link: 'ballThrow' },
-  { org: 'Western AI', when: 'Sep 2026 to now', role: 'Director of Flagship', text: "Planning DataQuest 2026, Western AI's flagship hackathon, including event coordination and sponsorship outreach." },
-  { org: 'Western USC', when: 'Apr 2026 to now', role: 'Product Consultant', text: "My independently built orientation app became the reference build for the USC's student app initiative. I review feature implementations from 247 Labs and run student focus groups.", go: 'usc', link: 'Western USC' },
+  { org: 'Western AI', when: 'Sep 2026 to now', role: 'Sponsorship Lead', text: "Leading sponsorship outreach for DataQuest 2026, Western AI's flagship hackathon, and helping coordinate the event." },
+  { org: 'Western USC', when: 'Apr 2026 to now', role: 'Product Manager Intern', text: "My independently built orientation app became the reference build for the USC's student app initiative. I review feature implementations from 247 Labs and run student focus groups.", go: 'usc', link: 'Western USC' },
   { org: 'OPL Tour', when: 'Jan 2026 to Aug 2026', role: 'Product Analyst', text: 'Co-developed a commercial analytics system for 35 padel and pickleball facilities, presenting pricing, court allocation and programming recommendations directly to facility owners.', go: 'opl', link: 'OPL Tour' },
-  { org: 'Tech for Social Impact', when: 'Sept 2025 to May 2026', role: 'Director of Finance', text: 'Managed sponsorship outreach and follow-ups for a student club that builds free software for nonprofits, maintaining partner relationships and keeping the executive team informed on funding progress.' },
+  { org: 'Tech for Social Impact', when: 'Sept 2025 to Aug 2026', role: 'Director of Finance', text: 'Managed sponsorship outreach and follow-ups for a student club that builds free software for nonprofits, maintaining partner relationships and keeping the executive team informed on funding progress.' },
   { org: 'Sin Mobile Car Detailing', when: 'May 2023 to Feb 2025', role: 'Founder and operator', text: 'Founded a mobile detailing business in Saskatoon that earned $12,000 profit per season across 90+ vehicle details. Tiered pricing and Excel cost tracking kept material costs under 25% of revenue.' }
 ];
 
@@ -75,6 +77,10 @@ const CSS = `
 .pp-fields div { min-width: 0; }
 .pp-fields dt { font-weight: 600; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--brown); }
 .pp-fields dd { margin: 4px 0 0; font-weight: 600; font-size: 16.5px; line-height: 1.25; }
+.pp-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rust); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color .3s; }
+.pp-link:hover { color: var(--rust); }
+.pp-link span { display: inline-block; transition: transform .35s var(--spring); }
+.pp-link:hover span { transform: translate(2px,-2px); }
 .pp-about { grid-column: 1 / -1; display: grid; gap: 8px; margin: 0; font-size: 16px; line-height: 1.55; color: #3b2a1c; text-wrap: pretty; }
 .pp-about p { margin: 0; }
 .pp-stub { position: relative; display: grid; align-content: space-between; gap: 14px; padding: 26px 22px 22px; border-left: 2px dashed rgba(33,19,11,.3); background: var(--stub); }
@@ -115,6 +121,7 @@ const CSS = `
   .pp-photo { width: 96px; height: 124px; }
   .pp-fields { grid-template-columns: 1fr; gap: 9px; }
   .pp-fields dd { font-size: 14.5px; }
+  .pp-link { text-underline-offset: 4px; }
   .pp-about { font-size: 14px; }
   .pp-stub { grid-template-columns: minmax(0,1fr) 120px; align-items: end; gap: 10px 16px; padding: 16px 18px 18px; border-left: 0; border-top: 2px dashed rgba(33,19,11,.3); }
   .pp-stub::before, .pp-stub::after { top: -13px; left: auto; bottom: auto; }
@@ -127,6 +134,8 @@ const CSS = `
   .pp-close { top: -56px; right: -2px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .pp-link span { transition: none; }
+  .pp-link:hover span { transform: none; }
   .pp-inner, .pp-overlay, .pp-backbtn { transition-duration: .01s !important; transition-delay: 0s !important; }
   .pp-overlay.is-active .pp-pop, .pp-card.is-turning .pp-inner { animation: none; }
 }`;
@@ -139,7 +148,7 @@ function ensureCss() {
 const photoUrl = () => new URL(PHOTO, document.baseURI).href;
 
 function overlayHtml() {
-  const fields = FIELDS.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const fields = FIELDS.map(([k, v, href]) => `<div><dt>${esc(k)}</dt><dd>${href ? `<a class="pp-link" href="${esc(href)}" target="_blank" rel="noopener">${esc(v)} <span aria-hidden="true">↗</span></a>` : esc(v)}</dd></div>`).join('');
   const rows = EXP.map(e => `<div class="pp-row">
       <div><div class="pp-org">${esc(e.org)}</div><div class="pp-when">${esc(e.when)}</div></div>
       <div><div class="pp-rolel"><span class="pp-role">${esc(e.role)}</span>${e.go ? `<button type="button" class="pp-go" data-go="${e.go}" aria-label="Open the ${esc(e.link)} page">Open page →</button>` : ''}</div><p class="pp-text">${esc(e.text)}</p></div>
