@@ -73,6 +73,7 @@ const CSS = `
 .pp-body { display: grid; grid-template-columns: 196px minmax(0,1fr); gap: 22px 30px; align-content: safe center; overflow-y: auto; padding: 28px 32px; }
 .pp-photo { width: 196px; height: 252px; border-radius: 8px; object-fit: cover; background: #d9c8a3; filter: sepia(.14) saturate(.92) contrast(1.03);
   box-shadow: 0 0 0 1px rgba(33,19,11,.12), 0 6px 14px rgba(33,19,11,.18); }
+.pp-fwrap { display: grid; gap: 24px; align-content: start; min-width: 0; }
 .pp-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 26px; align-content: start; margin: 0; }
 .pp-fields div { min-width: 0; }
 .pp-fields dt { font-weight: 600; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--brown); }
@@ -110,28 +111,40 @@ const CSS = `
 .pp-overlay.is-flipped .pp-backbtn { opacity: 1; visibility: visible; transform: none; transition: opacity .5s var(--soft) .55s, transform .6s var(--spring) .55s, visibility 0s; }
 .pp-backbtn:hover { color: #d9a13b; }
 
-@media (max-width: 680px) {
-  .pp-dialog { padding: 70px 12px 66px; place-items: start center; }
-  .pp-card { height: min(76vh, 640px); }
-  .pp-band { min-height: 62px; padding: 0 18px; }
-  .pp-route { font-size: 12px; letter-spacing: .14em; }
-  .pp-front { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) auto; }
-  .pp-main { overflow-y: auto; }
-  .pp-body { grid-template-columns: 96px minmax(0,1fr); gap: 14px 16px; padding: 18px; }
-  .pp-photo { width: 96px; height: 124px; }
-  .pp-fields { grid-template-columns: 1fr; gap: 9px; }
+@media (max-width: 759px) {
+  /* the pass fills the phone: 10px margins, full dynamic height, clear of notches and the home bar */
+  .pp-dialog { padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); place-items: start stretch; overflow: hidden; }
+  .pp-stage { width: 100%; }
+  .pp-card { height: calc(100vh - 20px); height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .pp-band { position: sticky; top: 0; z-index: 2; min-height: 62px; padding: 0 64px 0 18px; }
+  .pp-back .pp-band { padding-right: 140px; }
+  .pp-band .pp-route { display: none; }
+  /* the whole front scrolls as one piece, stub last, so nothing is cut at the tear line */
+  .pp-front { display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .pp-main { display: block; }
+  .pp-body { grid-template-columns: 112px minmax(0,1fr); grid-template-areas: "photo fields" "links fields" "about about"; gap: 14px 16px; align-content: start; overflow: visible; padding: 18px; }
+  .pp-fwrap { display: contents; }
+  .pp-photo { grid-area: photo; width: 112px; height: 144px; }
+  .pp-fields { grid-area: fields; grid-template-columns: 1fr; gap: 9px; }
+  .pp-fields.pp-links { grid-area: links; align-self: start; margin-top: 2px; }
+  .pp-fields dt { letter-spacing: .12em; }
   .pp-fields dd { font-size: 14.5px; }
-  .pp-link { text-underline-offset: 4px; }
-  .pp-about { font-size: 14px; }
+  .pp-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -12px 0 -10px; text-underline-offset: 4px; }
+  .pp-about { grid-area: about; font-size: 14.5px; }
   .pp-stub { grid-template-columns: minmax(0,1fr) 120px; align-items: end; gap: 10px 16px; padding: 16px 18px 18px; border-left: 0; border-top: 2px dashed rgba(33,19,11,.3); }
   .pp-stub::before, .pp-stub::after { top: -13px; left: auto; bottom: auto; }
   .pp-stub::before { left: -12px; } .pp-stub::after { right: -12px; }
   .pp-stub-route { font-size: 20px; }
   .pp-stub .pp-bars { height: 44px; grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-  .pp-flip { grid-column: 1; }
+  .pp-flip { grid-column: 1; min-height: 44px; }
   .pp-list { padding: 4px 18px 18px; }
   .pp-row { grid-template-columns: 1fr; gap: 4px; }
-  .pp-close { top: -56px; right: -2px; }
+  .pp-go { min-height: 44px; }
+  /* close and back live in the band, so they stay on screen and never sit over the text */
+  .pp-close { top: 9px; right: 8px; z-index: 5; color: #fff7e8; }
+  .pp-close:hover { color: #21130b; }
+  .pp-backbtn { top: 9px; right: 56px; left: auto; bottom: auto; z-index: 5; height: 44px; padding: 0 10px; color: #fff7e8; font-size: 16px; }
+  .pp-backbtn:hover { color: #21130b; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pp-link span { transition: none; }
@@ -148,7 +161,8 @@ function ensureCss() {
 const photoUrl = () => new URL(PHOTO, document.baseURI).href;
 
 function overlayHtml() {
-  const fields = FIELDS.map(([k, v, href]) => `<div><dt>${esc(k)}</dt><dd>${href ? `<a class="pp-link" href="${esc(href)}" target="_blank" rel="noopener">${esc(v)} <span aria-hidden="true">↗</span></a>` : esc(v)}</dd></div>`).join('');
+  const field = ([k, v, href]) => `<div><dt>${esc(k)}</dt><dd>${href ? `<a class="pp-link" href="${esc(href)}" target="_blank" rel="noopener">${esc(v)} <span aria-hidden="true">↗</span></a>` : esc(v)}</dd></div>`;
+  const fields = FIELDS.filter(f => !f[2]).map(field).join(''), links = FIELDS.filter(f => f[2]).map(field).join('');
   const rows = EXP.map(e => `<div class="pp-row">
       <div><div class="pp-org">${esc(e.org)}</div><div class="pp-when">${esc(e.when)}</div></div>
       <div><div class="pp-rolel"><span class="pp-role">${esc(e.role)}</span>${e.go ? `<button type="button" class="pp-go" data-go="${e.go}" aria-label="Open the ${esc(e.link)} page">Open page →</button>` : ''}</div><p class="pp-text">${esc(e.text)}</p></div>
@@ -163,7 +177,7 @@ function overlayHtml() {
               <div class="pp-band"><h3>Boarding pass</h3><span class="pp-route">YXE ${PLANE} YXU</span></div>
               <div class="pp-body">
                 <img class="pp-photo" src="${photoUrl()}" alt="Alex Sindhwani" />
-                <dl class="pp-fields">${fields}</dl>
+                <div class="pp-fwrap"><dl class="pp-fields">${fields}</dl><dl class="pp-fields pp-links">${links}</dl></div>
                 <div class="pp-about">${ABOUT.map(a => `<p>${esc(a)}</p>`).join('')}</div>
               </div>
             </div>
@@ -203,7 +217,7 @@ export function openProfilePass(opts = {}) {
     setTimeout(() => { if (!closed) (toBack ? ov.querySelector('.pp-backbtn') : ov.querySelector('.pp-flip')).focus({ preventScroll: true }); }, reduce ? 0 : 600);
   }
   // capture phase on window, so Escape closes only the pass and not anything behind it
-  function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); } }
+  function onKey(e) { if (e.key === 'Escape' && !document.querySelector('.lb.is-open')) { e.preventDefault(); e.stopImmediatePropagation(); close(); } }
   function close(goTo) {
     if (closed) return; closed = true; current = null;
     window.removeEventListener('keydown', onKey, true);

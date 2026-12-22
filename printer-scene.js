@@ -7,6 +7,7 @@ const OBJ = [
   { id: 'profile', name: 'Profile', x: -1.4, z: .95 }, { id: 'opl', name: 'OPL Tour', sub: 'Product Analyst', x: 0, z: .95 }, { id: 'skills', name: 'Technical Skills', x: 1.4, z: .95 }
 ];
 const PORTRAIT = { ftmotion: [-.98, -1.42], usc: [.98, -1.42], opl: [-.98, -.1], cases: [.98, -.1], profile: [-.98, 1.22], skills: [.98, 1.22] };
+const PHONE = { w: 3.75, tz: -.9, el: 1.2 }; // phone home view: bed width in frame, aim point, tilt
 const FOCUS = { usc: { el: .84, d: 5.2 }, ftmotion: { el: .6, d: 5.6, az: .3 }, cases: { el: .95, d: 5.2 }, profile: { el: 1.02, d: 5.4, az: .1 }, opl: { el: .88, d: 5.6 }, skills: { el: 1.0, d: 5.0 } };
 const SERIF = '"Young Serif", serif', SANS = '"Hanken Grotesk", sans-serif';
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -276,7 +277,7 @@ export async function createPrinterScene(host, root, cb = {}, opts = {}) {
   [-1, 1].forEach(s => add(printer, rbox(D, 3.5, .22, .05), shell, s * (W / 2 - .11), 2.45, 0, 0, Math.PI / 2));
   add(printer, box(W - .44, 3.5, .22), shell, 0, 2.45, -(D / 2 - .11));
   add(printer, box(W - .44, .02, D - .22), shellDeep, 0, .75, .11);
-  add(printer, box(3.2, .08, .05), M(C.cream, { emissive: 0xffe0ad, emissiveIntensity: 1.2 }), 0, 3.95, -(D / 2 - .25));
+  const topLight = add(printer, box(3.2, .08, .05), M(C.cream, { emissive: 0xffe0ad, emissiveIntensity: 1.2 }), 0, 3.95, -(D / 2 - .25));
   add(printer, box(3.5, .16, 3.5), boneM, 0, .86, 0); add(printer, rbox(4, 4, .12, .1), M(C.plate), 0, 1.0, 0, Math.PI / 2);
   add(printer, new THREE.PlaneGeometry(3.9, 3.9), M(0xffffff, { map: plateTex(), roughness: .95 }), 0, BT + .002, 0, -Math.PI / 2).castShadow = false;
   [[-1.5, -1.5], [1.5, -1.5], [0, 1.5]].forEach(([x, z]) => add(printer, cyl(.07, .07, .3, 12), boneM, x, .8, z));
@@ -336,7 +337,7 @@ export async function createPrinterScene(host, root, cb = {}, opts = {}) {
   const rig = new THREE.Group(); printer.add(rig);
   [-1, 1].forEach(s => add(rig, box(.1, .14, 4.3), walnutM, s * 2.22, 2.32, 0));
   const gantry = new THREE.Group(); rig.add(gantry);
-  [-.13, .13].forEach(z => add(gantry, cyl(.055, .055, 4.4, 12), boneM, 0, 2.32, z, 0, 0, Math.PI / 2));
+  const rods = [-.13, .13].map(z => add(gantry, cyl(.055, .055, 4.4, 12), boneM, 0, 2.32, z, 0, 0, Math.PI / 2));
   const head = new THREE.Group(); gantry.add(head);
   add(head, rbox(.46, .66, .6, .09), creamM, 0, 2.28, 0); add(head, cyl(.17, .17, .04, 24), walnutM, 0, 2.3, .3, Math.PI / 2); add(head, cyl(.06, .06, .05, 12), creamM, 0, 2.3, .31, Math.PI / 2);
   const fan = new THREE.Group(); fan.position.set(0, 2.3, .325); head.add(fan); [0, Math.PI / 2].forEach(a => add(fan, box(.28, .05, .02), creamM, 0, 0, 0, 0, 0, a));
@@ -378,18 +379,21 @@ export async function createPrinterScene(host, root, cb = {}, opts = {}) {
   // state; calm = the viewer asked their system for less motion, so the camera ignores the mouse
   const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   let w = 1, h = 1, aspect = 1, p = 0, dir = 0, dur = opts.duration || 3, focusId = null, hot = null, forced = null, opened = false, firedOpened = false, hintsOn = opts.hints !== false;
-  let inset = { r: 0, b: 0 }, vs = { x: 0, y: 0 }, mouse = { x: 0, y: 0 }, cur = null, raf = 0, last = performance.now(), labelsOn = 0, portrait = null;
+  let inset = { r: 0, b: 0 }, vs = { x: 0, y: 0 }, mouse = { x: 0, y: 0 }, cur = null, raf = 0, paused = false, last = performance.now(), labelsOn = 0, portrait = null;
   let layer = 19, ph = layer * LH, phs = ph, path = layerPath(ph), pi = 0, pf = 0, hx = path[0][0], hz = path[0][1], bi = 0, lbx = 9, lbz = 9;
   const poseLanding = () => { const d = Math.max(4.5 / .46 / 2 / TANH, 8 / .9 / 2 / (TANH * aspect)); return { tx: 0, ty: 2.25 + .05 * d * TANH * (aspect < .8 ? .6 : 1), tz: 0, az: .56, el: .2, d }; };
-  const poseBed = () => ({ tx: 0, ty: 1.15, tz: .12, az: 0, el: 1.13, d: Math.max(5.3 / 2 / TANH, (portrait ? 5.4 : 5.6) / 2 / (TANH * aspect)) });
+  // on a phone the camera comes in until the six objects and their names fill about 90% of the width; the walls, top light and table fall outside
+  const phone = () => portrait && w < 760;
+  const poseBed = () => phone() ? { tx: 0, ty: 1.15, tz: PHONE.tz, az: 0, el: PHONE.el, d: PHONE.w / 2 / (TANH * aspect) } : { tx: 0, ty: 1.15, tz: .12, az: 0, el: 1.13, d: Math.max(5.3 / 2 / TANH, (portrait ? 5.4 : 5.6) / 2 / (TANH * aspect)) };
   const poseFocus = (o, t) => { const f = FOCUS[o.id]; return { tx: o.x, ty: 1.35, tz: o.z, az: o.x * .1 + (f.az || 0) + (f.orbit ? Math.sin(t * .32) * f.orbit : 0), el: f.el, d: f.d * (aspect < .8 ? 1.45 : 1) }; };
   const mix = (a, b, t) => { const o = {}; for (const k in a) o[k] = a[k] + (b[k] - a[k]) * t; return o; };
   function layout() {
     const pt = aspect < .8; if (pt === portrait) return; portrait = pt; const sc = pt ? .88 : 1;
+    rods.forEach(r => { r.scale.y = pt ? 2.05 / 4.4 : 1; r.position.x = pt ? -2.2 + 2.05 / 2 : 0; }); // tall bed: the X-rods reach in from the left wall only as far as the head travels, clear of the USC coin
     plaque.position.set(pt ? .98 : .34, 0, pt ? .05 : .62); plaque.rotation.y = pt ? -.32 : -.1; // beside the print when the bed is tall, in front of it when wide
     objs.forEach(o => { o.x = pt ? PORTRAIT[o.id][0] : o.lx; o.z = pt ? PORTRAIT[o.id][1] : o.lz; o.grp.position.set(o.x, BT, o.z); o.grp.scale.setScalar(sc); o.mark.position.set(o.x, BT + .008, o.z + (pt ? .62 : .78)); o.mark.scale.setScalar(pt ? .9 : 1); o.hintAt.set(o.x, BT + .02, o.z + (pt ? .86 : 1.07)); });
   }
-  function resize() { w = host.clientWidth || 1; h = host.clientHeight || 1; aspect = w / h; renderer.setSize(w, h, false); camera.aspect = aspect; layout(); }
+  function resize() { w = host.clientWidth || 1; h = host.clientHeight || 1; aspect = w / h; renderer.setSize(w, h, false); camera.aspect = aspect; layout(); topLight.visible = !phone(); } // the phone view crops the top light out
   const ro = new ResizeObserver(resize); ro.observe(host); resize();
   const v = new THREE.Vector3(), ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function place(el, pt, on, rot, tf) {
@@ -424,7 +428,7 @@ export async function createPrinterScene(host, root, cb = {}, opts = {}) {
       o.hov += (((o.id === hotNow && o.id !== focusId) ? 1 : 0) - o.hov) * kh; o.foc += ((o.id === focusId ? 1 : 0) - o.foc) * kf;
       o.update(o, t);
       const e = Math.max(o.hov, o.foc);
-      o.lab.material.opacity = labelsOn * (.58 + .42 * e); o.ul.scale.x = Math.max(.001, e); o.ul.material.opacity = labelsOn * e;
+      o.lab.material.opacity = labelsOn * (w < 760 ? 1 : .58 + .42 * e); // on a phone the names stay at full strength so they read against the bed o.ul.scale.x = Math.max(.001, e); o.ul.material.opacity = labelsOn * e;
       if (!o.hint || !o.hint.isConnected) o.hint = root.querySelector(`[data-obj-hint="${o.id}"]`); // the page can re-render a note, so find it again rather than keep a stale one
       if (o.hint) place(o.hint, o.hintAt, hintsOn ? (o.hov * (1 - o.foc)).toFixed(2) : 0, -5, '-50%');
     });
@@ -459,6 +463,9 @@ export async function createPrinterScene(host, root, cb = {}, opts = {}) {
     setShell(c) { shell.color.set(c); lidMat.color.set(c); },
     setFilament(c) { filM.color.set(c); ftFil.color.set(c); beadM.color.set(c); },
     setDuration(s) { dur = s; },
+    // a full-screen page covers the scene: stop drawing until it closes, then pick up where it left off
+    pause(on) { if (on === paused) return; paused = on; if (on) { cancelAnimationFrame(raf); raf = 0; } else { last = performance.now(); raf = requestAnimationFrame(frame); } },
+    paused() { return paused; },
     setHints(on) { hintsOn = on; },
     dispose() { cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); el.remove(); }
   };

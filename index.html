@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alex Sindhwani</title>
 <meta name="description" content="Alex Sindhwani: Computer Science and Business student at Western University.">
 <meta property="og:type" content="website">
@@ -22,6 +22,53 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Hanken+Grotesk:wght@400..800&family=Young+Serif&display=swap" rel="stylesheet">
 <style>html,body{margin:0;height:100%;background:#140d09;overflow:hidden}a{color:#f2e6cc}a:hover{color:#d9a13b}@media (min-width:1024px){.landing-sub{max-width:none!important}}.tl-wrap{container-type:inline-size}@container (max-width:539px){.tl-links{order:4!important;justify-items:start!important;text-align:left!important;margin:14px 0 0!important}}@media (max-width:759px){.tl-links{order:4!important;justify-items:start!important;text-align:left!important;margin:14px 0 0!important}}.ct-icon{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease}.ct-row:hover .ct-icon,.ct-row:focus-visible .ct-icon{transform:translateY(-2px) rotate(0deg)!important;box-shadow:0 7px 14px rgba(33,19,11,.28),0 0 0 1px rgba(33,19,11,.08)!important}@media (prefers-reduced-motion:reduce){.ct-icon{transition:none}.ct-row:hover .ct-icon,.ct-row:focus-visible .ct-icon{transform:rotate(0deg)!important}}</style>
+<style>
+/* ===== phones (under 760px) ===== */
+@media (min-width:760px){.m-only{display:none!important}}
+[data-scroller]:has([data-case]){overflow-anchor:none}
+@media (min-width:760px){[data-case][data-open="false"] .dst{display:none!important}[data-case] .story-btn{width:fit-content;min-width:260px;margin:22px auto 6px;padding:0 24px}}
+@media (min-width:1100px){.td-left{flex-basis:400px!important}.c3-left{flex-basis:460px!important}.td-team{margin-top:16px}.td-team > span:last-child{max-width:84ch}}
+.story-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:16px 0 0;padding:0 16px;border:1px solid rgba(242,230,204,.28);border-radius:3px;background:rgba(242,230,204,.05);color:#f2e6cc;font:600 15px/1.2 'Hanken Grotesk',sans-serif;cursor:pointer}
+.story-btn:hover{background:rgba(242,230,204,.12)}.story-btn:focus-visible{outline:2px solid #d9a13b;outline-offset:2px}
+.story-chev{display:inline-block;color:#d9a13b;transition:transform .3s ease}.story-btn[aria-expanded="true"] .story-chev{transform:rotate(180deg)}
+.usc-swipe{display:grid;grid-auto-flow:column;grid-auto-columns:68%;gap:12px;margin:16px 0 4px;padding:0 0 8px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.usc-swipe::-webkit-scrollbar{display:none}
+.usc-swipe figure{display:grid;gap:7px;margin:0;scroll-snap-align:start}
+.usc-swipe img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(242,230,204,.22),0 10px 24px rgba(0,0,0,.4)}
+.usc-swipe figcaption{font:500 18px/1.1 'Caveat',cursive;color:#cdbf9f;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.story-chev{transition:none}}
+@media (max-width:759px){
+[data-scroller]{overflow-anchor:none}
+.dk-only{display:none!important}
+.mcol{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;column-gap:12px!important}
+.mcol > *,.mcol .cx > *{order:var(--o,50)!important;flex:1 1 100%!important;max-width:100%;min-width:0}
+.mcol .cx{display:contents!important}
+[data-case] .mcol{row-gap:12px!important}
+[data-case] .mcol > p,[data-case] .mcol .cx > p{margin:0!important}
+.mcol .ph{flex:0 0 calc(50% - 6px)!important;margin-bottom:4px}
+.mcol .ph img{max-width:none!important;border-radius:10px!important}
+.mcol .ph span{white-space:nowrap;letter-spacing:.06em!important}
+.pair2 > div{grid-template-columns:1fr 1fr!important;gap:8px!important}
+[data-open="false"] .st{display:none!important}
+[data-open="true"] .st-short{display:none!important}
+.mcol .story-btn{margin-top:8px}
+.fac-wrap{overflow:visible!important}
+.fac-t{grid-template-columns:minmax(0,1fr) auto!important;min-width:0!important;column-gap:0!important}
+.fac-t > :nth-child(4n+2){padding-left:12px!important}
+.fac-t > :nth-child(3),.fac-t > :nth-child(4){display:none!important}
+.fac-t > :nth-child(2){text-align:right}
+.fac-t > :nth-child(4n+2){text-align:right}
+.fac-t > :nth-child(4n+3),.fac-t > :nth-child(4n){grid-column:1 / -1;border-top:0!important;padding:0 0 8px!important}
+.fac-t > :nth-child(4n+3)::before{content:"What it funds";display:block;margin-bottom:2px;font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#cdbf9f}
+.fac-t > :nth-child(4n)::before{content:"How it is protected";display:block;margin-bottom:2px;font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#cdbf9f}
+.ro-row{grid-template-columns:minmax(0,1fr)!important;gap:5px!important}
+.ro-row > span:first-child:empty{display:none}
+.ro-row + .ro-row{margin-top:4px}
+.ro-last{left:auto!important;right:0;padding:0 5px 0 0!important}
+.stage-bar{position:sticky;top:0;z-index:6;margin:0 -16px 14px;padding:env(safe-area-inset-top) 16px 0;background:#150e09;box-shadow:0 1px 0 rgba(242,230,204,.14)}
+.stage-bar button{margin:0 0 0 -2px!important;min-height:48px;padding:12px 2px!important}
+}
+</style>
 </helmet>
 <div ref="{{ rootRef }}" style="position:relative; width:100%; height:100vh; overflow:hidden; background:#140d09; color:#f2e6cc; font-family:'Hanken Grotesk',system-ui,sans-serif">
   <div ref="{{ hostRef }}" style="position:absolute; inset:0"></div>
@@ -45,14 +92,14 @@
   <span data-obj-hint="skills" style="position:absolute; top:0; left:0; opacity:0; pointer-events:none; font:600 25px/1 'Caveat',cursive; color:#f2e6cc; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.8)">every skill, with receipts</span>
 
   <sc-if value="{{ stageMounted }}" hint-placeholder-val="{{ false }}">
-    <section ref="{{ stageRef }}" data-screen-label="Presentation" style="position:absolute; right:0; bottom:0; top:{{ stageTop }}; width:{{ stageW }}; display:flex; flex-direction:column; background:{{ stageBg }}; transition:opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1); opacity:{{ stageOpacity }}; transform:{{ stageShift }}; pointer-events:{{ stagePE }}">
-      <div style="flex:1; min-height:0; overflow-y:auto; padding:{{ stagePad }}">
-        <button onClick="{{ close }}" style="display:block; margin:0 0 10px -2px; padding:11px 2px; border:none; background:none; color:#cdbf9f; font:600 23px/1 'Caveat',cursive; cursor:pointer" style-hover="color:#f2e6cc">← back to the bed</button>
+    <section ref="{{ stageRef }}" data-screen-label="Presentation" style="position:absolute; right:0; bottom:0; top:{{ stageTop }}; width:{{ stageW }}; display:flex; flex-direction:column; z-index:{{ stageZ }}; background:{{ stageBg }}; transition:{{ stageTrans }}; opacity:{{ stageOpacity }}; transform:{{ stageShift }}; pointer-events:{{ stagePE }}">
+      <div data-scroller="1" style="flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:{{ stagePad }}">
+        <div class="stage-bar"><button onClick="{{ close }}" style="display:block; margin:0 0 10px -2px; padding:11px 2px; border:none; background:none; color:#cdbf9f; font:600 23px/1 'Caveat',cursive; cursor:pointer" style-hover="color:#f2e6cc">← back to the bed</button></div>
 
         <sc-if value="{{ isUsc }}" hint-placeholder-val="{{ false }}">
-          <div>
-            <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:22px 34px">
-              <div style="flex:none; display:grid; justify-items:center; gap:12px; margin:4px auto 0">
+          <div class="pg mcol" data-open="{{ uscOpen }}">
+            <div class="cx" style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:22px 34px">
+              <div class="dk-only" style="flex:none; display:grid; justify-items:center; gap:12px; margin:4px auto 0">
                 <button onClick="{{ nextScreen }}" aria-label="Show the next app screen" style="width:178px; height:372px; padding:7px; border:1px solid rgba(242,230,204,.28); border-radius:32px; background:#120c08; box-shadow:0 24px 50px rgba(0,0,0,.55); transform:rotate(-3deg); cursor:pointer">
                   <sc-if value="{{ screen0 }}" hint-placeholder-val="{{ true }}"><img src="assets/usc-home.jpg" alt="Home screen: the first event that matters to this student, quick-access tools and their Passport progress" style="display:block; width:100%; height:100%; border-radius:25px; object-fit:cover; object-position:top"></sc-if>
                   <sc-if value="{{ screen1 }}" hint-placeholder-val="{{ false }}"><img src="assets/usc-map.jpg" alt="Campus map in 3D, with filters, search and a simulated walk from residence" style="display:block; width:100%; height:100%; border-radius:25px; object-fit:cover; object-position:top"></sc-if>
@@ -60,18 +107,22 @@
                 </button>
                 <span style="font:500 18px/1 'Caveat',cursive; color:#cdbf9f">{{ screenCaption }}</span>
               </div>
-              <div style="flex:1 1 400px; min-width:0">
-                <div class="tl-wrap">
-                  <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; column-gap:24px">
-                    <h2 style="flex:0 1 auto; min-width:0; margin:2px 0 10px; font:400 clamp(34px,3.4vw,46px)/1.02 'Young Serif',serif; letter-spacing:-.01em">Western USC</h2>
-                    <div class="tl-links" style="order:2; display:grid; justify-items:end; gap:2px; margin-top:4px; text-align:right">
+              <div class="cx" style="flex:1 1 400px; min-width:0">
+                <div class="cx tl-wrap">
+                  <div class="cx" style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; column-gap:24px">
+                    <h2 style="--o:2; flex:0 1 auto; min-width:0; margin:2px 0 10px; font:400 clamp(34px,3.4vw,46px)/1.02 'Young Serif',serif; letter-spacing:-.01em">Western USC</h2>
+                    <div class="tl-links" style="--o:7; order:2; display:grid; justify-items:end; gap:2px; margin-top:4px; text-align:right">
                       <a href="https://oweek-2026-virid.vercel.app/demo?demo=1" target="_blank" rel="noopener" style="padding:8px 0 2px; color:#f2e6cc; font:400 19px/1.25 'Young Serif',serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px" style-hover="color:#d9a13b">Try the guided demo ↗</a>
                       <span style="font-size:13px; line-height:1.45; color:#cdbf9f">Onboarding, home, map and Passport</span>
                     </div>
-                    <p style="order:3; flex:1 0 100%; margin:0; max-width:62ch; font-size:16px; line-height:1.55; color:#e6d8b8; text-wrap:pretty">An orientation app I designed and built on my own, pitched to the USC, and now the reference build for the official student app.</p>
+                    <p class="st" style="--o:3; order:3; flex:1 0 100%; margin:0; max-width:62ch; font-size:16px; line-height:1.55; color:#e6d8b8; text-wrap:pretty">An orientation app I designed and built on my own, pitched to the USC, and now the reference build for the official student app.</p>
+                    <p class="m-only st-short" style="--o:3; margin:0; font-size:16px; line-height:1.55; color:#e6d8b8; text-wrap:pretty">I built an orientation app and pitched it to the USC. Now it&#39;s the reference for their official student app.</p>
+                    <div class="m-only usc-swipe" data-hscroll="1" style="--o:4" role="group" aria-label="App screens, swipe for more"><figure><img src="assets/usc-home.jpg" alt="Home screen: the first event that matters to this student, quick-access tools and their Passport progress" loading="lazy" width="385" height="828"><figcaption>home screen</figcaption></figure><figure><img src="assets/usc-map.jpg" alt="Campus map in 3D, with filters, search and a simulated walk from residence" loading="lazy" width="385" height="828"><figcaption>3D campus map</figcaption></figure><figure><img src="assets/usc-passport.jpg" alt="Passport: 22 of 51 campus locations collected, with an illustrated stamp for the University Community Centre" loading="lazy" width="385" height="828"><figcaption>Passport stamps</figcaption></figure></div>
+                    <div class="m-only" style="--o:5; display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:baseline; gap:12px 14px; padding:14px 0 12px; border-top:1px solid rgba(242,230,204,.2)"><span style="font:400 24px/1 'Young Serif',serif; color:#e6b85a; white-space:nowrap">35</span><span style="font-size:14px; line-height:1.4; color:#e6d8b8">students consulted</span><span style="font:400 24px/1 'Young Serif',serif; color:#e6b85a; white-space:nowrap">169</span><span style="font-size:14px; line-height:1.4; color:#e6d8b8">events mapped</span><span style="font:400 24px/1 'Young Serif',serif; color:#e6b85a; white-space:nowrap">37,000+</span><span style="font-size:14px; line-height:1.4; color:#e6d8b8">students in the 2027 rollout</span></div>
+                    <div class="m-only" style="--o:6; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">My role</span><span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">Product Manager Intern, Western USC</span></div>
                   </div>
                 </div>
-                <div style="margin-top:16px">
+                <div style="--o:8; margin-top:16px">
                   <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f"><span>The journey</span><span>5 of 6 done</span></div>
                   <div style="display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px; margin-top:10px">
                   <div>
@@ -100,17 +151,17 @@
                   </div>
                   </div>
                 </div>
-                <div style="display:grid; gap:4px; margin-top:14px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                <div class="st" style="--o:10; display:grid; gap:4px; margin-top:14px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                   <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The pivot</span>
                   <span style="font-size:14px; line-height:1.48; text-wrap:pretty">The USC isn&#39;t building an orientation app. It&#39;s building the whole student app, with orientation as one tab, and my build became the reference for that tab and the app&#39;s direction.</span>
                 </div>
-                <div style="display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                <div class="st" style="--o:10; display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                   <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The hard part</span>
                   <span style="display:grid; gap:8px; font-size:14px; line-height:1.48; text-wrap:pretty"><span>Western&#39;s first-years aren&#39;t one type of user. There are engineers, Ivey kids, FIMS students, people joining frats and sororities, varsity athletes, and countless other crowds with different interests and priorities. Some want to attend everything. Others just want to know where they&#39;re supposed to be. Some live on their phones. Others aren&#39;t going to spend five minutes figuring out an orientation app.</span><span>All of them get the same app in their first week. A screen that feels obvious to me as a CS student can lose someone else in seconds.</span><span>That&#39;s where the personalized dashboard came from. I wanted a student to open the app and immediately find something relevant to them that they could actually go to, without having to figure out how the whole app works first.</span></span>
                 </div>
               </div>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px; margin-top:14px">
+            <div class="st" style="--o:10; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px; margin-top:14px">
               <div style="display:grid; align-content:start; gap:8px; padding:9px 0 4px; border-top:1px solid rgba(242,230,204,.2)">
                 <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Product</span>
                 <ul style="display:grid; gap:8px; margin:0; padding:0; list-style:none">
@@ -128,28 +179,33 @@
                 </ul>
               </div>
             </div>
-            <div style="display:grid; align-content:start; gap:4px; margin-top:6px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+            <div class="st" style="--o:10; display:grid; align-content:start; gap:4px; margin-top:6px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
               <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Building it was only the beginning</span>
               <span style="display:grid; gap:8px; max-width:84ch; font-size:14px; line-height:1.48; text-wrap:pretty"><span>I originally approached this as someone building a product on my own. Working with the USC has changed that. Now there are existing systems, different stakeholders, an external development team and decisions that aren&#39;t entirely mine to make.</span><span>I&#39;m learning that building the right product isn&#39;t just about having a good idea or being able to implement it. It&#39;s also about understanding what matters to the people involved and knowing when to push for something and when to adapt.</span></span>
             </div>
+            <button type="button" class="story-btn m-only" data-story-toggle="usc" aria-expanded="{{ uscOpen }}" onClick="{{ uscToggle }}" style="--o:20"><span>{{ uscLabel }}</span><span aria-hidden="true" class="story-chev">↓</span></button>
+            <div class="to-top st" style="--o:21; display:flex; justify-content:center; margin-top:18px"><a href="#top" onClick="{{ toTop }}" style="display:inline-flex; align-items:center; min-height:44px; padding:0; color:#cdbf9f; font:500 14px/1.3 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px" style-hover="color:#d9a13b">Back to top ↑</a></div>
           </div>
         </sc-if>
 
         <sc-if value="{{ isFt }}" hint-placeholder-val="{{ false }}">
-          <div>
-            <div style="display:inline-flex; align-items:center; gap:9px; padding:8px 13px; border-radius:8px; background:#5b2d82; color:#f2e6cc; box-shadow:inset 0 0 0 1px rgba(242,230,204,.28); font-weight:600; font-size:13.5px; line-height:1.35">Western Accelerator Powered by Ivey · Winter 2027 cohort</div>
-            <div class="tl-wrap">
-              <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; column-gap:24px">
-                <h2 style="flex:0 1 auto; min-width:0; margin:12px 0 10px; font:400 clamp(34px,3.4vw,46px)/1.02 'Young Serif',serif; letter-spacing:-.01em">ballThrow</h2>
-                <div class="tl-links" style="order:2; display:grid; justify-items:end; gap:2px; margin-top:14px; text-align:right">
+          <div class="pg mcol" data-open="{{ ftOpen }}">
+            <div style="--o:1; display:inline-flex; align-items:center; gap:9px; padding:8px 13px; border-radius:8px; background:#5b2d82; color:#f2e6cc; box-shadow:inset 0 0 0 1px rgba(242,230,204,.28); font-weight:600; font-size:13.5px; line-height:1.35">Western Accelerator Powered by Ivey · Winter 2027 cohort</div>
+            <div class="cx tl-wrap">
+              <div class="cx" style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; column-gap:24px">
+                <h2 style="--o:2; flex:0 1 auto; min-width:0; margin:12px 0 10px; font:400 clamp(34px,3.4vw,46px)/1.02 'Young Serif',serif; letter-spacing:-.01em">ballThrow</h2>
+                <div class="tl-links" style="--o:7; order:2; display:grid; justify-items:end; gap:2px; margin-top:14px; text-align:right">
                   <a href="https://ballthrow.alexsindhwani.com/" target="_blank" rel="noopener" style="padding:8px 0 2px; color:#f2e6cc; font:400 19px/1.25 'Young Serif',serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px" style-hover="color:#d9a13b">Explore the full prototype ↗</a>
                   <span style="font-size:13px; line-height:1.45; color:#cdbf9f">3D model and all 21 drawings</span>
                   <a href="https://ballthrow.alexsindhwani.com/market-research.html" target="_blank" rel="noopener" style="padding:9px 0 2px; color:#cdbf9f; font:500 14px/1.3 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px" style-hover="color:#d9a13b">Read the market research ↗</a>
                 </div>
-                <p style="order:3; flex:1 0 100%; margin:0; max-width:78ch; font-size:16px; line-height:1.55; color:#e6d8b8; text-wrap:pretty">A golf sim, but for football. I&#39;m building a robotic receiver that moves along your wall to catch a real football wherever it&#39;s thrown, with the long-term vision of turning it into a full simulator with a screen and VR.</p>
+                <p class="st" style="--o:3; order:3; flex:1 0 100%; margin:0; max-width:78ch; font-size:16px; line-height:1.55; color:#e6d8b8; text-wrap:pretty">A golf sim, but for football. I&#39;m building a robotic receiver that moves along your wall to catch a real football wherever it&#39;s thrown, with the long-term vision of turning it into a full simulator with a screen and VR.</p>
+                <p class="m-only st-short" style="--o:3; margin:0; font-size:16px; line-height:1.55; color:#e6d8b8; text-wrap:pretty">A golf sim, but for football. I&#39;m building a robotic receiver that moves along your wall to catch a real football.</p>
+                <div class="m-only" style="--o:5; display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:baseline; gap:12px 14px; padding:14px 0 12px; border-top:1px solid rgba(242,230,204,.2)"><span style="font:400 24px/1 'Young Serif',serif; color:#e6b85a; white-space:nowrap">3 of 5</span><span style="font-size:14px; line-height:1.4; color:#e6d8b8">build steps done</span><span style="font:400 24px/1 'Young Serif',serif; color:#e6b85a; white-space:nowrap">19</span><span style="font-size:14px; line-height:1.4; color:#e6d8b8">customer interviews</span><span style="font:400 24px/1 'Young Serif',serif; color:#e6b85a; white-space:nowrap">2 to 9 month</span><span style="font-size:14px; line-height:1.4; color:#e6d8b8">estimated payback</span></div>
+                <div class="m-only" style="--o:6; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">My role</span><span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">Founder</span></div>
               </div>
             </div>
-            <div style="margin-top:16px">
+            <div style="--o:8; margin-top:16px">
               <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f"><span>The build</span><span>3 of 5 done</span></div>
               <div style="display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; margin-top:10px">
               <div>
@@ -174,11 +230,12 @@
               </div>
               </div>
             </div>
-            <div style="display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2); margin-top:12px">
+            <div ref="{{ galleryRef }}" class="mg-host" style="--o:4"></div>
+            <div class="st" style="--o:10; display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2); margin-top:12px">
               <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Why I&#39;m building it</span>
               <span style="display:grid; gap:8px; max-width:84ch; font-size:14px; line-height:1.48; text-wrap:pretty"><span>ballThrow has been my baby. I&#39;ve always been a football guy. I throw a football around my room constantly, and there&#39;s something about having a football in my hands that brings out the best in me.</span><span>I wanted something on my wall that could catch it. Then I watched Mark Rober&#39;s soccer video, where motors and a camera predict where the ball is going. That made it feel possible, and I started figuring out how I could build something similar for football.</span></span>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px">
+            <div class="st" style="--o:10; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px">
               <div style="display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                 <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The gap</span>
                 <span style="display:grid; gap:8px; font-size:14px; line-height:1.48; text-wrap:pretty"><span>Golf has the home sim. People pay tens of thousands for the immersion. Football at home is still largely a net or a target: no one to throw to, nothing that actually catches, and every throw ends with a walk.</span><span>Through my market research, I couldn&#39;t find a home football simulator where you could throw a real football and have the system track its movement, let alone catch it and return it to you. The comparable systems I found were designed for professional use.</span><span>A thrower doesn&#39;t need an entire field to practice. What if a wall was enough?</span></span>
@@ -188,7 +245,7 @@
                 <span style="font-size:14px; line-height:1.48; text-wrap:pretty">Jan 11 to Apr 8: a first automatic catch by February, a two-axis catch by March and 50 waitlist sign-ups by April.</span>
               </div>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px">
+            <div class="st" style="--o:10; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px">
               <div style="display:grid; align-content:start; gap:8px; padding:9px 0 4px; border-top:1px solid rgba(242,230,204,.2)">
                 <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Engineering</span>
                 <ul style="display:grid; gap:8px; margin:0; padding:0; list-style:none">
@@ -206,7 +263,7 @@
                 </ul>
               </div>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px">
+            <div class="st" style="--o:10; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px">
               <div style="display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                 <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">What went wrong</span>
                 <span style="display:grid; gap:8px; font-size:14px; line-height:1.48; text-wrap:pretty"><span>My first CAD was wrong. A lot of the engineering was well past what I knew as a CS student. I was working through the calculations myself, using a combination of online resources, Reddit discussions and AI tools like Claude and ChatGPT to cross-check my work. But I quickly learned that getting two AI tools to agree isn&#39;t the same as knowing the math is right.</span><span>That&#39;s when I reached out to the engineering department at USask. The professors helped me understand where I&#39;d gone wrong and introduced me to MATLAB and Simscape to model the mechanical system and validate my physics calculations more systematically.</span><span>The frame was wrong too. I&#39;d assumed the wheels would fit T-slot rails the same way they fit V-slot rails. They didn&#39;t.</span><span>My second parts list got checked by a lot more people before I ordered it.</span></span>
@@ -216,24 +273,26 @@
                 <span style="display:grid; gap:8px; font-size:14px; line-height:1.48; text-wrap:pretty"><span>The camera can see the ball and the carriage moves to meet it. For now, the catcher is a pillow strapped to the carriage. Sometimes the ball hits it, sometimes it doesn&#39;t. I&#39;m still working on getting that consistent.</span><span>The real catcher is next, and it&#39;s probably the hardest part. I underestimated how difficult the original catcher design would be. The foam has to trap the ball but still let it in. That&#39;s what I&#39;m prototyping now.</span><span>The second axis will reuse much of what I&#39;ve already developed, including the wiring approach and the 3D-printed mounting plates.</span></span>
               </div>
             </div>
-            <div style="display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+            <div class="st" style="--o:10; display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
               <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Building it and selling it are different problems</span>
               <span style="display:grid; gap:8px; max-width:84ch; font-size:14px; line-height:1.48; text-wrap:pretty"><span>The more time I spend on ballThrow, the more I realize I&#39;m solving two very different problems. I need to build something that can reliably catch a football, but I also need to understand who would actually pay for it and why.</span><span>Getting the engineering right doesn&#39;t automatically mean I&#39;ve built a business. That&#39;s what makes this project so interesting to me. I have to figure out both sides.</span></span>
             </div>
-            <div style="display:grid; gap:5px; padding:10px 0; border-top:1px solid rgba(242,230,204,.2); font-size:13.5px; line-height:1.5; color:#e6d8b8"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Skills and tools</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Engineering &amp; Technology</span>Fusion 360 · MATLAB Simscape · OpenCV · Kalman filtering · Raspberry Pi Pico 2 W · Closed-loop steppers · Belt drives · 3D printing</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Business &amp; Strategy</span>Customer discovery · Market sizing · Unit economics · Go-to-market strategy · Supplier sourcing</span></div>
+            <div class="st" style="--o:10; display:grid; gap:5px; padding:10px 0; border-top:1px solid rgba(242,230,204,.2); font-size:13.5px; line-height:1.5; color:#e6d8b8"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Skills and tools</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Engineering &amp; Technology</span>Fusion 360 · MATLAB Simscape · OpenCV · Kalman filtering · Raspberry Pi Pico 2 W · Closed-loop steppers · Belt drives · 3D printing</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Business &amp; Strategy</span>Customer discovery · Market sizing · Unit economics · Go-to-market strategy · Supplier sourcing</span></div>
+            <button type="button" class="story-btn m-only" data-story-toggle="ft" aria-expanded="{{ ftOpen }}" onClick="{{ ftToggle }}" style="--o:20"><span>{{ ftLabel }}</span><span aria-hidden="true" class="story-chev">↓</span></button>
+            <div class="to-top st" style="--o:21; display:flex; justify-content:center; margin-top:18px"><a href="#top" onClick="{{ toTop }}" style="display:inline-flex; align-items:center; min-height:44px; padding:0; color:#cdbf9f; font:500 14px/1.3 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px" style-hover="color:#d9a13b">Back to top ↑</a></div>
           </div>
         </sc-if>
 
         <sc-if value="{{ isCases }}" hint-placeholder-val="{{ false }}">
           <div>
-            <div style="font-weight:600; font-size:12px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#e6b85a">Collection · Strategy</div>
+            <div style="font-weight:600; font-size:12px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#e6b85a" data-top="1">Collection · Strategy</div>
             <h2 style="margin:10px 0 18px; font:400 clamp(38px,4.6vw,62px)/1.02 'Young Serif',serif; letter-spacing:-.01em">Case Competitions</h2>
             <div style="display:flex; flex-wrap:wrap; gap:10px">
               <button onClick="{{ jumpPtf }}" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 8px 0 15px; border:1px solid rgba(242,230,204,.28); border-radius:3px; background:rgba(242,230,204,.05); color:#f2e6cc; font:600 14px/1.2 'Hanken Grotesk',sans-serif; cursor:pointer" style-hover="background:rgba(242,230,204,.12)">Accenture Pitch the Future<span style="padding:5px 8px; border-radius:2px; background:#d9a13b; color:#21130b; font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase">2nd</span></button>
               <button onClick="{{ jumpTd }}" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 8px 0 15px; border:1px solid rgba(242,230,204,.28); border-radius:3px; background:rgba(242,230,204,.05); color:#f2e6cc; font:600 14px/1.2 'Hanken Grotesk',sans-serif; cursor:pointer" style-hover="background:rgba(242,230,204,.12)">TD Commercial Banking<span style="padding:5px 8px; border-radius:2px; background:#d9a13b; color:#21130b; font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase">2nd</span></button>
               <button onClick="{{ jumpC3 }}" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 8px 0 15px; border:1px solid rgba(242,230,204,.28); border-radius:3px; background:rgba(242,230,204,.05); color:#f2e6cc; font:600 14px/1.2 'Hanken Grotesk',sans-serif; cursor:pointer" style-hover="background:rgba(242,230,204,.12)">PRODX 2026<span style="padding:5px 8px; border-radius:2px; background:#d9a13b; color:#21130b; font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase">1st</span></button>
             </div>
-            <section data-case="ptf" style="margin-top:26px; padding:12px; scroll-margin-top:112px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12), 0 16px 34px rgba(0,0,0,.42)">
+            <section data-case="ptf" style="margin-top:26px; padding:12px; scroll-margin-top:112px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12), 0 16px 34px rgba(0,0,0,.42)" data-open="{{ ptfOpen }}">
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:14px 18px; border-radius:2px; background:#d9a13b; color:#21130b">
                 <div style="flex:1 1 480px; min-width:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px">
                   <div style="flex:0 1 auto; min-width:0; display:grid; gap:5px">
@@ -247,34 +306,36 @@
                 </div>
                 <span style="padding:7px 11px; border:2px solid #21130b; border-radius:3px; font-weight:700; font-size:11.5px; line-height:1; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap">2nd place</span>
               </div>
-              <div style="padding:20px 10px 6px; color:#f2e6cc">
-                <div style="display:flex; flex-wrap:wrap; gap:18px 30px">
-                  <div style="flex:0 1 350px; min-width:0; display:grid; align-content:start; gap:12px">
-                    <figure style="display:grid; gap:6px; margin:0">
+              <div class="mcol" style="padding:20px 10px 6px; color:#f2e6cc">
+                <div class="cx" style="display:flex; flex-wrap:wrap; gap:18px 30px">
+                  <div class="cx" style="flex:0 1 350px; min-width:0; display:grid; align-content:start; gap:12px">
+                    <figure style="--o:1; display:grid; gap:6px; margin:0">
                       <img src="assets/ptf-stage.jpg" alt="Alex presenting FHN SYNC on stage in the Pitch the Future final, with a teammate and the room-readiness slide behind them" style="display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.45)">
                       <figcaption style="font:500 18px/1.1 'Caveat',cursive; color:#cdbf9f">presenting in the final, October 2026</figcaption>
                     </figure>
-                    <div style="display:grid; gap:9px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
-                      <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The team</span>
-                      <img src="assets/ptf-team.jpg" alt="Alex and his three Pitch the Future teammates in suits, standing in front of silver balloons" style="display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.45)">
-                      <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">Daniel Bosede, Mikhai Wilson, Jordan Roberts and me. We all worked across the whole case, and I led the financial side: the pilot budget, the cost sensitivity and the rollout economics, which I presented along with our final recommendation.</span>
+                    <div class="cx" style="display:grid; gap:9px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                      <span class="st" style="--o:10; font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The team</span>
+                      <img src="assets/ptf-team.jpg" alt="Alex and his three Pitch the Future teammates in suits, standing in front of silver balloons" style="--o:6; display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.45)">
+                      <span class="st" style="--o:10; font-size:14.5px; line-height:1.5; text-wrap:pretty">Daniel Bosede, Mikhai Wilson, Jordan Roberts and me. We all worked across the whole case, and I led the financial side: the pilot budget, the cost sensitivity and the rollout economics, which I presented along with our final recommendation.</span>
                     </div>
                   </div>
-                  <div style="flex:1 1 440px; min-width:0">
-                    <p style="margin:0 0 12px; font-size:17px; line-height:1.5; color:#f2e6cc; text-wrap:pretty">An AI room-readiness platform for a 42-hotel chain, designed and prototyped by our team of four in two days. We placed 2nd of about 17 teams and presented live to Accenture&#39;s judges in the top 3 final.</p>
-                    <div style="display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                  <div class="cx" style="flex:1 1 440px; min-width:0">
+                    <p style="--o:2; margin:0 0 12px; font-size:17px; line-height:1.5; color:#f2e6cc; text-wrap:pretty">An AI room-readiness platform for a 42-hotel chain, designed and prototyped by our team of four in two days. We placed 2nd of about 17 teams and presented live to Accenture&#39;s judges in the top 3 final.</p>
+                    <div class="m-only" style="--o:3; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">My role</span><span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">I led the financial side: the pilot budget, cost sensitivity and rollout economics.</span></div>
+                    <p class="m-only st-short" style="--o:5; margin:0; font-size:15px; line-height:1.5; color:#e6d8b8; text-wrap:pretty">Room readiness over labour scheduling, even though labour is the $119M line.</p>
+                    <div class="st" style="--o:10; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                       <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The brief</span>
                       <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">A 42-hotel chain left 40 wedding guests waiting in the lobby for rooms that weren&#39;t ready. With a $500K budget, we had to decide which of four operations problems AI should fix first.</span>
                     </div>
-                    <div style="display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                    <div class="st" style="--o:10; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                       <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The call</span>
                       <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">Room readiness over labour scheduling, even though labour is the $119M line. It&#39;s the problem guests actually feel, and a pilot can measure it on one floor: cleans run 38 minutes against a 30-minute goal, and 1 in 8 arrivals wait past 3 PM.</span>
                     </div>
-                    <div style="display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                    <div class="st" style="--o:10; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                       <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The solution</span>
                       <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">FHN SYNC puts housekeeping, maintenance and the front desk on one shared room status, predicts when each room will be ready and lines up two or three recovery options for a manager to approve.</span>
                     </div>
-                    <figure style="display:grid; gap:6px; margin:4px 0 0; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
+                    <figure class="pair2" style="--o:4; display:grid; gap:6px; margin:4px 0 0; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
                       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap:10px">
                         <img src="assets/ptf-intro.jpg" alt="The host introducing Team 12 in the Pitch the Future final, with the four team members named on the screen" style="display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.45)">
                         <img src="assets/ptf-walk.jpg" alt="Alex and his teammates walking up past the audience in the Pitch the Future final" style="display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.45)">
@@ -283,11 +344,11 @@
                     </figure>
                   </div>
                 </div>
-                <div style="display:grid; gap:5px; margin-top:18px; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
+                <div class="dst st" style="--o:10; display:grid; gap:5px; margin-top:18px; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
                   <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">What made it hard</span>
                   <span style="display:grid; gap:8px; max-width:82ch; font-size:15px; line-height:1.55; text-wrap:pretty"><span>Our hardest call was simple versus impressive. It was an AI strategy case, so there was a real temptation to go very techy: cameras with tracking software, sensors on housekeeping staff, and additional hardware. But the more we thought about it, the harder it was to justify.</span><span>Housekeepers already carry a phone. We built around a simple app where staff check off each room, using AI where it actually improved the outcome.</span><span>One thing I took away from this case is how easy it is to overengineer something when you&#39;re trying to impress. Every additional piece of technology needs to justify its cost. Keeping it simple is a big part of why our proposed pilot covers three hotels and still comes in under budget.</span></span>
                 </div>
-                <div style="display:grid; gap:10px; margin-top:18px">
+                <div class="dst st" style="--o:10; display:grid; gap:10px; margin-top:18px">
                   <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Our approach</span>
                   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:10px">
                     <div style="display:grid; align-content:start; gap:6px; padding:13px 14px 14px; border-radius:3px; background:rgba(242,230,204,.06); box-shadow:inset 0 0 0 1px rgba(242,230,204,.1)">
@@ -312,7 +373,7 @@
                     </div>
                   </div>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; gap:18px 34px; margin-top:20px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
+                <div class="dst st" style="--o:10; display:flex; flex-wrap:wrap; gap:18px 34px; margin-top:20px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
                   <div style="flex:1 1 460px; min-width:0">
                     <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The budget · $426K pilot, $74K under the $500K cap</span>
                     <div style="margin-top:10px">
@@ -346,7 +407,8 @@
                     </div>
                   </div>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:flex-end; gap:6px 32px; margin-top:16px; padding-top:4px; border-top:1px solid rgba(242,230,204,.2)">
+                <button type="button" class="story-btn" data-story-toggle="ptf" aria-expanded="{{ ptfOpen }}" onClick="{{ ptfToggle }}" style="--o:18"><span>{{ ptfLabel }}</span><span aria-hidden="true" class="story-chev">↓</span></button>
+                <div style="--o:19; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:flex-end; gap:6px 32px; margin-top:16px; padding-top:4px; border-top:1px solid rgba(242,230,204,.2)">
                   <div style="display:grid; justify-items:end; gap:4px; text-align:right">
                     <a href="assets/ptf-case.pdf" target="_blank" rel="noopener" style="padding:9px 0 2px; color:#cdbf9f; font:500 14px/1.3 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px" style-hover="color:#d9a13b">Read the original case ↗</a>
                     <span style="padding-bottom:2px; font-size:12px; color:#a8977a">Hosted by Western Founders Network</span>
@@ -354,7 +416,7 @@
                 </div>
               </div>
             </section>
-            <section data-case="td" style="margin-top:26px; padding:12px; scroll-margin-top:112px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12), 0 16px 34px rgba(0,0,0,.42)">
+            <section data-case="td" style="margin-top:26px; padding:12px; scroll-margin-top:112px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12), 0 16px 34px rgba(0,0,0,.42)" data-open="{{ tdOpen }}">
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:14px 18px; border-radius:2px; background:#d9a13b; color:#21130b">
                 <div style="flex:1 1 480px; min-width:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px">
                   <div style="flex:0 1 auto; min-width:0; display:grid; gap:5px">
@@ -367,35 +429,36 @@
                 </div>
                 <span style="padding:7px 11px; border:2px solid #21130b; border-radius:3px; font-weight:700; font-size:11.5px; line-height:1; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap">2nd place</span>
               </div>
-              <div style="padding:20px 10px 6px; color:#f2e6cc">
-                <div style="display:flex; flex-wrap:wrap; gap:18px 30px">
-                  <div style="flex:0 1 350px; min-width:0; display:grid; align-content:start; gap:12px">
-                    <figure style="display:grid; gap:6px; margin:0">
+              <div class="mcol" style="padding:20px 10px 6px; color:#f2e6cc">
+                <div class="cx" style="display:flex; flex-wrap:wrap; gap:18px 30px">
+                  <div class="td-left cx" style="flex:0 1 350px; min-width:0; display:grid; align-content:start; gap:12px">
+                    <figure style="--o:1; display:grid; gap:6px; margin:0">
                       <img src="assets/td-team.jpg" alt="Alex and his three teammates in suits, standing in front of a classroom chalkboard" style="display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.45)">
                       <figcaption style="font:500 18px/1.1 'Caveat',cursive; color:#cdbf9f">our team, November 2026</figcaption>
                     </figure>
-                    <div style="display:grid; gap:9px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
-                      <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The team</span>
-                      <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">Tsegai Ayenew, Madison Francis, Daniel Bosede and me. With only five hours, none of us had fixed roles. I helped shape the initial financing strategy, including separating the move loan from the operating line, expanding the truck financing and positioning TD as a bank that could grow alongside the client. We refined the proposal together from there.</span>
-                    </div>
                   </div>
-                  <div style="flex:1 1 440px; min-width:0">
-                    <p style="margin:0 0 12px; font-size:17px; line-height:1.5; color:#f2e6cc; text-wrap:pretty">A $1.65M credit proposal to win a growing produce distributor from its current bank, without putting the cost of a warehouse move on its day-to-day credit line. We placed 2nd of 10 teams.</p>
-                    <div style="display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                  <div class="cx" style="flex:1 1 440px; min-width:0">
+                    <p style="--o:2; margin:0 0 12px; font-size:17px; line-height:1.5; color:#f2e6cc; text-wrap:pretty">A $1.65M credit proposal to win a growing produce distributor from its current bank, without putting the cost of a warehouse move on its day-to-day credit line. We placed 2nd of 10 teams.</p>
+                    <div class="m-only" style="--o:3; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">My role</span><span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">I helped shape the initial financing strategy.</span></div>
+                    <div class="st" style="--o:10; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                       <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The brief</span>
                       <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">A profitable, family-owned produce distributor with $13.1M in sales has to move its whole operation by January. The owners asked TD for a $1M operating line with no covenants, no margining and no personal guarantee, and their current bank countered at $750K on the same simple terms.</span>
                     </div>
-                    <div style="display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                    <div class="st" style="--o:10; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                       <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The call</span>
                       <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">A modified Path 3 of the four in the case: hold the operating line at $750K, fund the $350K move with its own five-year loan and review a $1M line once the new site is stable. Granting the request left TD with too few protections, a full $1M line with covenants still put the move on revolving credit, and declining walked away from a profitable client.</span>
                     </div>
                   </div>
                 </div>
-                <div style="display:grid; gap:5px; margin-top:18px; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
+                <div class="cx td-team" style="display:grid; gap:9px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                  <span class="st" style="--o:10; font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The team</span>
+                  <span class="st" style="--o:10; font-size:14.5px; line-height:1.5; text-wrap:pretty">Tsegai Ayenew, Madison Francis, Daniel Bosede and me. With only five hours, none of us had fixed roles. I helped shape the initial financing strategy, including separating the move loan from the operating line, expanding the truck financing and positioning TD as a bank that could grow alongside the client. We refined the proposal together from there.</span>
+                </div>
+                <div class="dst st" style="--o:10; display:grid; gap:5px; margin-top:18px; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
                   <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">What made it hard</span>
                   <span style="display:grid; gap:8px; max-width:82ch; font-size:15px; line-height:1.55; text-wrap:pretty"><span>This was the fastest case comp I&#39;ve done: five hours to hand in a finished deck. None of us had worked in commercial banking. I knew some of the terms, like covenants, but knowing what a covenant is and actually knowing how to write one are two very different things.</span><span>With five hours, we had to decide where our time would make the biggest difference. We bet the deck on one idea: the move loan. The owners wanted one big operating line. We pulled the move onto its own five-year loan, so the line stays available for day-to-day costs.</span><span>The personal guarantee only covers that loan. The new warehouse is much bigger than the old one, so we expected the move to cost more than the owners thought. The line had to have room left over for that. After the move, our offer still leaves $425K open on it. The current bank&#39;s leaves $75K.</span></span>
                 </div>
-                <div style="display:grid; gap:10px; margin-top:18px">
+                <div class="dst st" style="--o:10; display:grid; gap:10px; margin-top:18px">
                   <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Our approach</span>
                   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:10px">
                     <div style="display:grid; align-content:start; gap:6px; padding:13px 14px 14px; border-radius:3px; background:rgba(242,230,204,.06); box-shadow:inset 0 0 0 1px rgba(242,230,204,.1)">
@@ -420,7 +483,7 @@
                     </div>
                   </div>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; gap:18px 34px; margin-top:20px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
+                <div class="dst" style="--o:16; display:flex; flex-wrap:wrap; gap:18px 34px; margin-top:20px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
                   <div style="flex:1 1 460px; min-width:0">
                     <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The package · $1.65M, against the current bank’s $1.03M</span>
                     <div style="display:grid; gap:10px; margin-top:12px">
@@ -442,8 +505,8 @@
                         </div>
                       </div>
                     </div>
-                    <div style="margin-top:14px; overflow-x:auto">
-                      <div style="display:grid; grid-template-columns:minmax(118px, auto) minmax(74px, auto) minmax(150px, 1fr) minmax(220px, 1.5fr); column-gap:18px; min-width:600px">
+                    <div class="fac-wrap" style="margin-top:14px; overflow-x:auto">
+                      <div class="fac-t" style="display:grid; grid-template-columns:minmax(118px, auto) minmax(74px, auto) minmax(150px, 1fr) minmax(220px, 1.5fr); column-gap:18px; min-width:600px">
                         <span style="font-weight:600; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#cdbf9f; padding:0 0 8px">Facility</span>
                         <span style="font-weight:600; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#cdbf9f; padding:0 0 8px">Amount</span>
                         <span style="font-weight:600; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#cdbf9f; padding:0 0 8px">What it funds</span>
@@ -454,7 +517,7 @@
                         <span style="padding:9px 0; border-top:1px solid rgba(242,230,204,.16); font-size:13.5px; line-height:1.4; vertical-align:top; display:flex; align-items:baseline; gap:8px; font-weight:700"><span aria-hidden="true" style="flex:none; width:10px; height:10px; border-radius:2px; background:#cdbf9f"></span>Corporate Visa</span><span style="padding:9px 0; border-top:1px solid rgba(242,230,204,.16); font-size:13.5px; line-height:1.4; vertical-align:top; font-weight:700; color:#e6b85a">$50K</span><span style="padding:9px 0; border-top:1px solid rgba(242,230,204,.16); font-size:13.5px; line-height:1.4; vertical-align:top; color:#e6d8b8">Routine purchases</span><span style="padding:9px 0; border-top:1px solid rgba(242,230,204,.16); font-size:13.5px; line-height:1.4; vertical-align:top; color:#e6d8b8">Part of the overall relationship</span>
                       </div>
                     </div>
-                    <p style="margin:12px 0 0; font-size:13.5px; line-height:1.45; color:#e6d8b8; text-wrap:pretty">Covenants: debt coverage of at least 1.10× and collections under 55 days, quarterly reporting during the move, and TD’s consent before the owners take back any of the $2.4M they have lent the company.</p>
+                    <p class="st" style="margin:12px 0 0; font-size:13.5px; line-height:1.45; color:#e6d8b8; text-wrap:pretty">Covenants: debt coverage of at least 1.10× and collections under 55 days, quarterly reporting during the move, and TD’s consent before the owners take back any of the $2.4M they have lent the company.</p>
                   </div>
                   <div style="flex:0 1 330px; min-width:0; display:grid; align-content:start; gap:10px">
                     <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Why it wins</span>
@@ -463,17 +526,18 @@
                       <span style="font:400 24px/1 'Young Serif',serif; color:#e6b85a">1.47×</span><span style="font-size:13.5px; line-height:1.4; color:#e6d8b8">debt coverage after the deal, and 1.20× even if rent doubles</span>
                       <span style="font:400 24px/1 'Young Serif',serif; color:#e6b85a">$3,600</span><span style="font-size:13.5px; line-height:1.4; color:#e6d8b8">in first-year fees waived, at the same prime + 1.5% price</span>
                     </div>
-                    <p style="margin:2px 0 0; padding-top:10px; border-top:1px solid rgba(242,230,204,.2); font-size:13.5px; line-height:1.45; color:#e6d8b8; text-wrap:pretty">The personal guarantee covers only the move loan and falls as it&#39;s repaid. The current bank&#39;s $310K guarantee covers everything, permanently.</p>
+                    <p class="st" style="margin:2px 0 0; padding-top:10px; border-top:1px solid rgba(242,230,204,.2); font-size:13.5px; line-height:1.45; color:#e6d8b8; text-wrap:pretty">The personal guarantee covers only the move loan and falls as it&#39;s repaid. The current bank&#39;s $310K guarantee covers everything, permanently.</p>
                   </div>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:flex-end; gap:6px 32px; margin-top:16px; padding-top:4px; border-top:1px solid rgba(242,230,204,.2)">
+                <button type="button" class="story-btn" data-story-toggle="td" aria-expanded="{{ tdOpen }}" onClick="{{ tdToggle }}" style="--o:18"><span>{{ tdLabel }}</span><span aria-hidden="true" class="story-chev">↓</span></button>
+                <div style="--o:19; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:flex-end; gap:6px 32px; margin-top:16px; padding-top:4px; border-top:1px solid rgba(242,230,204,.2)">
                   <div style="display:grid; justify-items:end; gap:4px; text-align:right">
                     <a href="assets/td-case.pdf" target="_blank" rel="noopener" style="padding:9px 0 2px; color:#cdbf9f; font:500 14px/1.3 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px" style-hover="color:#d9a13b">Read the original case ↗</a>
                   </div>
                 </div>
               </div>
             </section>
-            <section data-case="c3" style="margin-top:26px; padding:12px; scroll-margin-top:112px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12), 0 16px 34px rgba(0,0,0,.42)">
+            <section data-case="c3" style="margin-top:26px; padding:12px; scroll-margin-top:112px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12), 0 16px 34px rgba(0,0,0,.42)" data-open="{{ c3Open }}">
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:14px 18px; border-radius:2px; background:#d9a13b; color:#21130b">
                 <div style="flex:1 1 480px; min-width:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px">
                   <div style="flex:0 1 auto; min-width:0; display:grid; gap:5px">
@@ -486,61 +550,64 @@
                 </div>
                 <span style="padding:7px 11px; border:2px solid #21130b; border-radius:3px; font-weight:700; font-size:11.5px; line-height:1; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap">1st place</span>
               </div>
-              <div style="padding:20px 10px 6px; color:#f2e6cc">
-                <div style="display:flex; flex-wrap:wrap; gap:18px 30px">
-                  <div style="flex:0 1 350px; min-width:0; display:grid; align-content:start; gap:12px">
-                    <figure style="display:grid; gap:6px; margin:0">
+              <div class="mcol" style="padding:20px 10px 6px; color:#f2e6cc">
+                <div class="cx" style="display:flex; flex-wrap:wrap; gap:18px 30px">
+                  <div class="c3-left cx" style="flex:0 1 350px; min-width:0; display:grid; align-content:start; gap:12px">
+                    <figure style="--o:1; display:grid; gap:6px; margin:0">
                       <img src="assets/prodx-team.jpg" alt="Alex and his three teammates holding their PRODX certificates beside the Ivey Product Society banner" style="display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.45)">
                       <figcaption style="font:500 18px/1.1 'Caveat',cursive; color:#cdbf9f">with our certificates, March 2026</figcaption>
                     </figure>
-                    <div style="display:grid; gap:9px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
-                      <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The team</span>
-                      <img src="assets/prodx-certificate.jpg" alt="Alex&#39;s PRODX 2026 certificate of achievement as Best Novice Project winner, presented by Ivey Product Society" style="display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.45)">
-                      <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">Daniel Bosede, Mikhai Wilson, Jordan Roberts and me. I helped originate the interactive Episodes concept and worked on how Duolingo could actually implement it, from the initial pilot to a broader rollout without disrupting its existing learning experience.</span>
+                    <div class="cx" style="display:grid; gap:9px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                      <span class="st" style="--o:11; font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The team</span>
+                      <img src="assets/prodx-certificate.jpg" alt="Alex&#39;s PRODX 2026 certificate of achievement as Best Novice Project winner, presented by Ivey Product Society" style="--o:10; display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.45)">
+                      <span class="st" style="--o:11; font-size:14.5px; line-height:1.5; text-wrap:pretty">Daniel Bosede, Mikhai Wilson, Jordan Roberts and me. I helped originate the interactive Episodes concept and worked on how Duolingo could actually implement it, from the initial pilot to a broader rollout without disrupting its existing learning experience.</span>
                     </div>
                   </div>
-                  <div style="flex:1 1 440px; min-width:0">
-                    <p style="margin:0 0 12px; font-size:17px; line-height:1.5; color:#f2e6cc; text-wrap:pretty">Duolingo Episodes: a choose-your-own-adventure speaking feature that turns long streaks into real conversation practice. We won 1st place in the novice track.</p>
-                    <div style="display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                  <div class="cx" style="flex:1 1 440px; min-width:0">
+                    <p style="--o:2; margin:0 0 12px; font-size:17px; line-height:1.5; color:#f2e6cc; text-wrap:pretty">Duolingo Episodes: a choose-your-own-adventure speaking feature that turns long streaks into real conversation practice. We won 1st place in the novice track. We took inspiration from Netflix&#39;s interactive episodes, like Black Mirror: Bandersnatch, but here you have to say your choice out loud.</p>
+                    <div class="m-only" style="--o:4; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">My role</span><span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">I helped come up with the Episodes concept and worked on how Duolingo could roll it out.</span></div>
+                    <p class="m-only" style="--o:6; margin:0; font-size:15px; line-height:1.5; color:#e6d8b8; text-wrap:pretty">Each season is a story you play. You say your lines out loud in the language you&#39;re learning.</p>
+                    <p class="m-only" style="--o:8; margin:0; font-size:15px; line-height:1.5; color:#e6d8b8; text-wrap:pretty">Your choices change the ending, and the first episode is free, so people upgrade to keep going.</p>
+                    <div class="st" style="--o:11; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                       <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The brief</span>
                       <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">Taking on the role of Duolingo&#39;s associate product managers, we had to fix the Proficiency Plateau: people keep their streaks for years but still can&#39;t hold a conversation, so they eventually cancel Super Duolingo. The feature had to lift engagement, conversion and accessibility, pitched in seven minutes to leadership.</span>
                     </div>
-                    <div style="display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                    <div class="st" style="--o:11; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                       <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The call</span>
                       <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">Build for 18 to 34 learners with long streaks who can read but freeze when they have to speak. We saw an opportunity to turn an already engaged group into paying users by making speaking feel less intimidating.</span>
                     </div>
-                    <div style="display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
+                    <div class="st" style="--o:11; display:grid; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
                       <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The product</span>
                       <span style="font-size:14.5px; line-height:1.5; text-wrap:pretty">Duolingo Episodes turns speaking into a story you play. Each season has chapters, you speak your lines in the language you are learning, your choices branch to different endings, and a help menu can mute, hide text or translate when you get stuck.</span>
                     </div>
-                <figure style="display:grid; gap:8px; margin:4px 0 0; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
-                  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(112px, 100%), 1fr)); gap:12px">
-                    <div style="display:grid; gap:7px; justify-items:center">
+                <figure class="cx" style="display:grid; gap:8px; margin:4px 0 0; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
+                  <div class="cx" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(112px, 100%), 1fr)); gap:12px">
+                    <div class="ph" style="--o:5; display:grid; gap:7px; justify-items:center">
                       <img src="assets/prodx-s1.jpg" alt="Episode select screen for Season 1, May&#39;s Anatomy" style="display:block; width:100%; max-width:150px; aspect-ratio:1 / 2; object-fit:cover; object-position:top; border:3px solid #120c08; border-radius:16px; box-shadow:0 12px 24px rgba(0,0,0,.45)">
                       <span style="font-weight:600; font-size:11px; line-height:1.25; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f; text-align:center">Pick an episode</span>
                     </div>
-                    <div style="display:grid; gap:7px; justify-items:center">
+                    <div class="ph" style="--o:5; display:grid; gap:7px; justify-items:center">
                       <img src="assets/prodx-s2.jpg" alt="A hospital scene with three spoken reply options and a tap to talk button" style="display:block; width:100%; max-width:150px; aspect-ratio:1 / 2; object-fit:cover; object-position:top; border:3px solid #120c08; border-radius:16px; box-shadow:0 12px 24px rgba(0,0,0,.45)">
                       <span style="font-weight:600; font-size:11px; line-height:1.25; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f; text-align:center">Speak your line</span>
                     </div>
-                    <div style="display:grid; gap:7px; justify-items:center">
+                    <div class="ph" style="--o:7; display:grid; gap:7px; justify-items:center">
                       <img src="assets/prodx-s3.jpg" alt="Outcome screen reading Your decision mattered, with a Clinical Judgment badge" style="display:block; width:100%; max-width:150px; aspect-ratio:1 / 2; object-fit:cover; object-position:top; border:3px solid #120c08; border-radius:16px; box-shadow:0 12px 24px rgba(0,0,0,.45)">
                       <span style="font-weight:600; font-size:11px; line-height:1.25; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f; text-align:center">Live with your choice</span>
                     </div>
-                    <div style="display:grid; gap:7px; justify-items:center">
+                    <div class="ph" style="--o:7; display:grid; gap:7px; justify-items:center">
                       <img src="assets/prodx-s4.jpg" alt="Premium screen offering the full season, more speaking practice and confidence feedback with Max" style="display:block; width:100%; max-width:150px; aspect-ratio:1 / 2; object-fit:cover; object-position:top; border:3px solid #120c08; border-radius:16px; box-shadow:0 12px 24px rgba(0,0,0,.45)">
                       <span style="font-weight:600; font-size:11px; line-height:1.25; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f; text-align:center">Unlock with Max</span>
                     </div>
                   </div>
-                  <figcaption style="font:500 18px/1.1 'Caveat',cursive; color:#cdbf9f">from our prototype</figcaption>
+                  <figcaption style="--o:9; font:500 18px/1.1 'Caveat',cursive; color:#cdbf9f">from our prototype</figcaption>
                 </figure>
                   </div>
                 </div>
-                <div style="display:grid; gap:5px; margin-top:18px; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
+                <div class="dst st" style="--o:11; display:grid; gap:5px; margin-top:18px; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
                   <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">What made it hard</span>
                   <span style="display:grid; gap:8px; max-width:82ch; font-size:15px; line-height:1.55; text-wrap:pretty"><span>PRODX was my first case comp, and it surprised me how much creativity goes into one. We took a long time to land on the idea. The back-and-forth between teammates was the best part, iterating until the idea held up. I&#39;m still really proud of what we came up with.</span><span>Our prototype, though, wasn&#39;t our strongest point. Other teams showed much better prototypes. We spent too much time on the idea and not enough on the product, partly because we didn&#39;t know enough of the technical side yet.</span><span>The idea still carried us to 1st place in the novice track, but it made me realize how much stronger a good idea becomes when you can actually show people how it works.</span></span>
                 </div>
-                <div style="display:grid; gap:10px; margin-top:18px">
+                <div class="dst st" style="--o:11; display:grid; gap:10px; margin-top:18px">
                   <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Our approach</span>
                   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:10px">
                     <div style="display:grid; align-content:start; gap:6px; padding:13px 14px 14px; border-radius:3px; background:rgba(242,230,204,.06); box-shadow:inset 0 0 0 1px rgba(242,230,204,.1)">
@@ -565,16 +632,16 @@
                     </div>
                   </div>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; gap:18px 34px; margin-top:20px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
+                <div class="dst st" style="--o:11; display:flex; flex-wrap:wrap; gap:18px 34px; margin-top:20px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
                   <div style="flex:1 1 460px; min-width:0">
                     <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The rollout · first 12 months</span>
                     <div style="display:grid; gap:7px; margin-top:12px">
-                      <div style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); gap:12px"><span></span><div style="position:relative; height:16px"><span style="position:absolute; left:0%; padding-left:5px; white-space:nowrap; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f">Launch</span><span style="position:absolute; left:20.3%; padding-left:5px; white-space:nowrap; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f">30 days</span><span style="position:absolute; left:41.8%; padding-left:5px; white-space:nowrap; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f">90 days</span><span style="position:absolute; left:63.4%; padding-left:5px; white-space:nowrap; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f">12 months</span></div></div>
-                      <div style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Episode pilot build</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:6.7%; width:26.0%; border-radius:2px; background:#d9a13b"></span></div></div>
-                      <div style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Public launch and free teaser</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:10.0%; width:41.8%; border-radius:2px; background:#d9a13b"></span></div></div>
-                      <div style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Measure fluency lift</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:23.4%; width:26.7%; border-radius:2px; background:#d9a13b"></span></div></div>
-                      <div style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Optimize Max conversion</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:35.1%; width:55.2%; border-radius:2px; background:#d9a13b"></span></div></div>
-                      <div style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Scale content and languages</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:58.4%; width:41.6%; border-radius:2px; background:#d9a13b"></span></div></div>
+                      <div class="ro-row" style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); gap:12px"><span></span><div style="position:relative; height:16px"><span style="position:absolute; left:0%; padding-left:5px; white-space:nowrap; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f">Launch</span><span style="position:absolute; left:20.3%; padding-left:5px; white-space:nowrap; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f"><span class="dk-only">30 days</span><span class="m-only">30d</span></span><span style="position:absolute; left:41.8%; padding-left:5px; white-space:nowrap; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f"><span class="dk-only">90 days</span><span class="m-only">90d</span></span><span class="ro-last" style="position:absolute; left:63.4%; padding-left:5px; white-space:nowrap; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#cdbf9f"><span class="dk-only">12 months</span><span class="m-only">12mo</span></span></div></div>
+                      <div class="ro-row" style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Episode pilot build</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:6.7%; width:26.0%; border-radius:2px; background:#d9a13b"></span></div></div>
+                      <div class="ro-row" style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Public launch and free teaser</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:10.0%; width:41.8%; border-radius:2px; background:#d9a13b"></span></div></div>
+                      <div class="ro-row" style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Measure fluency lift</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:23.4%; width:26.7%; border-radius:2px; background:#d9a13b"></span></div></div>
+                      <div class="ro-row" style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Optimize Max conversion</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:35.1%; width:55.2%; border-radius:2px; background:#d9a13b"></span></div></div>
+                      <div class="ro-row" style="display:grid; grid-template-columns:minmax(96px, 168px) minmax(0, 1fr); align-items:center; gap:12px"><span style="font-size:13.5px; line-height:1.3; color:#e6d8b8">Scale content and languages</span><div style="position:relative; height:24px; border-radius:3px; background:rgba(242,230,204,.05); box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:20.3%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:41.8%; width:1px; background:rgba(242,230,204,.14)"></span><span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:63.4%; width:1px; background:rgba(242,230,204,.14)"></span><span style="position:absolute; top:4px; bottom:4px; left:58.4%; width:41.6%; border-radius:2px; background:#d9a13b"></span></div></div>
                     </div>
                     <p style="margin:12px 0 0; font-size:13.5px; line-height:1.45; color:#e6d8b8; text-wrap:pretty">We would know it works from speaking minutes, episode completion, improvements in speaking proficiency and the lift in speaking confidence, before scaling to more seasons and languages.</p>
                   </div>
@@ -585,7 +652,8 @@
                     <div style="display:grid; gap:3px"><span style="font:400 19px/1.1 'Young Serif',serif; color:#e6b85a">Accessibility</span><span style="font-size:13.5px; line-height:1.4; color:#e6d8b8; text-wrap:pretty">Private retries with no scheduling and no tutor cost, anywhere, anytime.</span></div>
                   </div>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:flex-end; gap:6px 32px; margin-top:16px; padding-top:4px; border-top:1px solid rgba(242,230,204,.2)">
+                <button type="button" class="story-btn" data-story-toggle="c3" aria-expanded="{{ c3Open }}" onClick="{{ c3Toggle }}" style="--o:19"><span>{{ c3Label }}</span><span aria-hidden="true" class="story-chev">↓</span></button>
+                <div style="--o:20; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:flex-end; gap:6px 32px; margin-top:16px; padding-top:4px; border-top:1px solid rgba(242,230,204,.2)">
                   <div style="display:grid; justify-items:end; gap:4px; text-align:right">
                     <a href="assets/prodx-case.pdf" target="_blank" rel="noopener" style="padding:9px 0 2px; color:#cdbf9f; font:500 14px/1.3 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px" style-hover="color:#d9a13b">Read the original case ↗</a>
                     <span style="padding-bottom:2px; font-size:12px; color:#a8977a">Hosted by Ivey Product Society</span>
@@ -593,26 +661,27 @@
                 </div>
               </div>
             </section>
+            <div class="to-top" style="--o:1; display:flex; justify-content:center; margin-top:22px"><a href="#top" onClick="{{ toTop }}" style="display:inline-flex; align-items:center; min-height:44px; padding:0; color:#cdbf9f; font:500 14px/1.3 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px" style-hover="color:#d9a13b">Back to top ↑</a></div>
           </div>
         </sc-if>
 
         <sc-if value="{{ isOpl }}" hint-placeholder-val="{{ false }}">
-          <div>
-            <div style="font-weight:600; font-size:12px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#e0b48f">Experience · Work</div>
-            <h2 style="margin:10px 0 8px; font:400 clamp(38px,4.6vw,62px)/1.02 'Young Serif',serif; letter-spacing:-.01em">OPL Tour</h2>
-            <div style="font-weight:600; font-size:13px; line-height:1.4; letter-spacing:.08em; text-transform:uppercase; color:#cdbf9f">Product Analyst · London, ON · Jan 2026 to Aug 2026</div>
-            <p style="margin:14px 0 0; max-width:70ch; font-size:18px; line-height:1.55; color:#f2e6cc; text-wrap:pretty">I co-developed a commercial analytics system for 35 padel and pickleball facilities, working directly with facility owners to translate booking and revenue data into pricing, court allocation and programming decisions.</p>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap:10px; margin-top:22px">
+          <div class="pg mcol" data-open="{{ oplOpen }}">
+            <div style="--o:1; font-weight:600; font-size:12px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#e0b48f" data-top="1">Experience · Work</div>
+            <h2 style="--o:2; margin:10px 0 8px; font:400 clamp(38px,4.6vw,62px)/1.02 'Young Serif',serif; letter-spacing:-.01em">OPL Tour</h2>
+            <div style="--o:3; font-weight:600; font-size:13px; line-height:1.4; letter-spacing:.08em; text-transform:uppercase; color:#cdbf9f">Product Analyst · London, ON · Jan 2026 to Aug 2026</div>
+            <p style="--o:4; margin:14px 0 0; max-width:70ch; font-size:18px; line-height:1.55; color:#f2e6cc; text-wrap:pretty">I co-developed a commercial analytics system for 35 padel and pickleball facilities, working directly with facility owners to translate booking and revenue data into pricing, court allocation and programming decisions.</p>
+            <div style="--o:5; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap:10px; margin-top:22px">
               <div style="padding:16px 16px 15px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><div style="font:400 30px/1 'Young Serif',serif; color:#e6b85a">35</div><div style="margin-top:8px; font-size:13.5px; line-height:1.4; color:#e6d8b8">facilities on one weekly report</div></div>
               <div style="padding:16px 16px 15px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><div style="font:400 30px/1 'Young Serif',serif; color:#e6b85a">63% → 75%</div><div style="margin-top:8px; font-size:13.5px; line-height:1.4; color:#e6d8b8">court utilization over 8 months</div></div>
               <div style="padding:16px 16px 15px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><div style="font:400 30px/1 'Young Serif',serif; color:#e6b85a">12% → 65%</div><div style="margin-top:8px; font-size:13.5px; line-height:1.4; color:#e6d8b8">utilization of the most underbooked hours</div></div>
               <div style="padding:16px 16px 15px; border-radius:4px; background:#3a2416; box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)"><div style="font:400 30px/1 'Young Serif',serif; color:#e6b85a">3 to 5 hrs</div><div style="margin-top:8px; font-size:13.5px; line-height:1.4; color:#e6d8b8">of manual reporting saved per site, every week</div></div>
             </div>
-            <div style="display:grid; gap:5px; margin-top:24px; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
+            <div class="st" style="--o:10; display:grid; gap:5px; margin-top:24px; padding-top:12px; border-top:1px solid rgba(242,230,204,.2)">
               <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">How it started</span>
               <span style="display:grid; gap:8px; max-width:80ch; font-size:15px; line-height:1.55; text-wrap:pretty"><span>Convincing OPL&#39;s founder took more than a few attempts. We were two first-year CS students without much experience, so a good idea wasn&#39;t enough. We showed him a working demo first. Then came the late nights refining the pitch: figuring out what to say, how to handle objections, and how to make someone see the value in what we were proposing.</span><span>That&#39;s where I started developing one of the skills I use most today: earning the confidence of people with far more experience than me.</span><span>The plan covered the metrics we would track, the exact fields we needed from their booking and payment systems, and a three-phase build of about 300 hours with its cost.</span><span>They approved it. That pitch became the job.</span></span>
             </div>
-            <div style="display:grid; gap:10px; margin-top:22px">
+            <div class="st" style="--o:10; display:grid; gap:10px; margin-top:22px">
               <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">How we worked</span>
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap:10px">
                 <div style="display:grid; align-content:start; gap:6px; padding:13px 14px 14px; border-radius:3px; background:rgba(242,230,204,.06); box-shadow:inset 0 0 0 1px rgba(242,230,204,.1)"><span style="font:400 15px/1 'Young Serif',serif; color:#e6b85a">01</span><span style="font-weight:700; font-size:15px; line-height:1.25">Define the metrics first</span><span style="font-size:13.5px; line-height:1.45; color:#e6d8b8; text-wrap:pretty">One definition for every site before building anything: utilization as booked over available court-hours, revenue per court-hour, schedule gaps and waitlist pressure.</span></div>
@@ -628,12 +697,12 @@
                 <span style="display:grid; gap:3px; padding:7px 10px; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(242,230,204,.22)"><span style="color:#f2e6cc">Power BI and Google Sheets</span><span style="font-size:11.5px; color:#cdbf9f">Reporting and decision support</span></span>
               </div>
             </div>
-            <div style="display:grid; gap:6px; margin-top:28px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
+            <div style="--o:6; display:grid; gap:6px; margin-top:28px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
               <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Interactive analytics demonstration</span>
               <span style="display:grid; gap:8px; max-width:84ch; font-size:15px; line-height:1.55; color:#e6d8b8; text-wrap:pretty"><span>The original OPL dashboards are confidential under NDA. This demonstration uses synthetic facility data to illustrate the analytical workflow we used: identifying revenue opportunities, evaluating potential interventions, presenting recommendations and measuring results.</span><span>Explore the three tabs to see how operational data can inform commercial decisions.</span></span>
             </div>
-            <div ref="{{ dashRef }}" style="margin-top:14px; min-height:560px"></div>
-            <div style="display:grid; gap:10px; margin-top:26px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
+            <div ref="{{ dashRef }}" style="--o:7; margin-top:14px; min-height:560px"></div>
+            <div class="st" style="--o:10; display:grid; gap:10px; margin-top:26px; padding-top:14px; border-top:1px solid rgba(242,230,204,.2)">
               <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">What I learned</span>
               <div style="display:grid; gap:4px; padding-bottom:6px"><span style="font-weight:700; font-size:15px">Own the whole pipeline</span><span style="display:grid; gap:8px; max-width:84ch; font-size:13.5px; line-height:1.5; color:#e6d8b8; text-wrap:pretty"><span>Our first client engagement went badly. We had a Power BI dashboard ready. Then the booking export came through with its time slots in a different format, so most bookings stopped matching their court and slot in SQL. The dashboard showed busy courts as nearly empty, right in front of the client.</span><span>We lost that client. That one hurt.</span><span>We went deep into SQL after that. From then on, every import standardized the time formats and checked for unmatched bookings before anything reached a dashboard.</span><span>A broken step in the pipeline became something we could identify and fix ourselves on the spot. I learned that building a dashboard and being responsible for the numbers on it are two very different things.</span></span></div>
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:10px 26px">
@@ -641,17 +710,20 @@
                 <div style="display:grid; align-content:start; gap:4px"><span style="font-weight:700; font-size:15px">Small levers beat big ideas</span><span style="display:grid; gap:8px; font-size:13.5px; line-height:1.45; color:#e6d8b8; text-wrap:pretty"><span>Some of the most effective interventions came from existing operations rather than new technology. Adjusting pricing windows, reallocating courts and improving follow-up timing produced more immediate opportunities than introducing additional product features.</span><span>The experience taught me to evaluate solutions by their commercial impact, not their technical complexity.</span></span></div>
               </div>
             </div>
-            <div style="display:grid; gap:5px; margin:22px 0 0; padding:10px 0; border-top:1px solid rgba(242,230,204,.2); font-size:13.5px; line-height:1.5; color:#e6d8b8"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Skills and tools</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Technical</span>SQL · Python · Power BI · Google Sheets · Data modelling · Data validation</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Business &amp; Strategy</span>KPI design · Commercial analytics · Pricing analysis · Client presentations · Stakeholder management · Operational improvement</span></div>
-            <p style="margin:4px 0 0; font-size:12px; color:#a8977a">The analytics build was co-developed with Daniel Bosede.</p>
+            <div class="st" style="--o:10; display:grid; gap:5px; margin:22px 0 0; padding:10px 0; border-top:1px solid rgba(242,230,204,.2); font-size:13.5px; line-height:1.5; color:#e6d8b8"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Skills and tools</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Technical</span>SQL · Python · Power BI · Google Sheets · Data modelling · Data validation</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Business &amp; Strategy</span>KPI design · Commercial analytics · Pricing analysis · Client presentations · Stakeholder management · Operational improvement</span></div>
+            <p class="st" style="--o:10; margin:4px 0 0; font-size:12px; color:#a8977a">The analytics build was co-developed with Daniel Bosede.</p>
+            <button type="button" class="story-btn m-only" data-story-toggle="opl" aria-expanded="{{ oplOpen }}" onClick="{{ oplToggle }}" style="--o:20"><span>{{ oplLabel }}</span><span aria-hidden="true" class="story-chev">↓</span></button>
+            <div class="to-top st" style="--o:21; display:flex; justify-content:center; margin-top:18px"><a href="#top" onClick="{{ toTop }}" style="display:inline-flex; align-items:center; min-height:44px; padding:0; color:#cdbf9f; font:500 14px/1.3 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px" style-hover="color:#d9a13b">Back to top ↑</a></div>
           </div>
         </sc-if>
 
         <sc-if value="{{ isSkills }}" hint-placeholder-val="{{ false }}">
           <div>
-            <div style="font-weight:600; font-size:12px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#e6b85a">Toolkit</div>
+            <div data-top="1" style="font-weight:600; font-size:12px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#e6b85a">Toolkit</div>
             <h2 style="margin:10px 0 10px; font:400 clamp(38px,4.6vw,62px)/1.02 'Young Serif',serif; letter-spacing:-.01em">Technical Skills</h2>
             <p style="margin:0 0 22px; max-width:70ch; font-size:17px; line-height:1.55; color:#e6d8b8; text-wrap:pretty">A carrier board built around the Raspberry Pi Pico 2 W that runs ballThrow, with an analysis and strategy module plugged into it. Every part is a skill I've actually used.</p>
             <div ref="{{ skillsRef }}" style="min-height:620px"></div>
+            <div class="to-top" style="display:flex; justify-content:center; margin-top:18px"><a href="#top" onClick="{{ toTop }}" style="display:inline-flex; align-items:center; min-height:44px; padding:0; color:#cdbf9f; font:500 14px/1.3 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px" style-hover="color:#d9a13b">Back to top ↑</a></div>
           </div>
         </sc-if>
 
@@ -712,24 +784,41 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;shellColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#221c18&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#221c18&quot;,&quot;#3a2416&quot;,&quot;#2f5a3c&quot;,&quot;#cdbf9f&quot;],&quot;section&quot;:&quot;Printer&quot;},&quot;filamentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#c4673a&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#c4673a&quot;,&quot;#d9a13b&quot;,&quot;#f2e6cc&quot;,&quot;#86a67c&quot;],&quot;section&quot;:&quot;Printer&quot;},&quot;openDuration&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;min&quot;:2,&quot;max&quot;:5,&quot;step&quot;:0.25,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Opening&quot;},&quot;hoverNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hover&quot;}}">
 class Component extends DCLogic {
-  state = { phase: 'landing', ready: false, sel: null, shown: null, menu: false, study: false, narrow: false, screen: 0, caseOpen: 0, folder: 0, layer: 19, total: 51 };
+  state = { phase: 'landing', ready: false, sel: null, shown: null, menu: false, study: false, narrow: false, story: {}, screen: 0, caseOpen: 0, folder: 0, layer: 19, total: 51 };
   rootRef = React.createRef();
   hostRef = React.createRef();
   stageRef = React.createRef();
   dashRef = React.createRef();
   skillsRef = React.createRef();
+  galleryRef = React.createRef();
   items = {};
+  // "Read the full story": one switch per page or case. The button sits after the story, so opening it reveals the text right where the button was
+  storyKeys = ['ft', 'usc', 'opl', 'ptf', 'td', 'c3'];
+  toggles = Object.fromEntries(this.storyKeys.map(k => [k, e => {
+    const btn = e.currentTarget, sc = btn.closest('[data-scroller]'), y0 = btn.getBoundingClientRect().top, open = !this.state.story[k];
+    this.setState(st => ({ story: { ...st.story, [k]: open } }), () => { if (!open && sc) sc.scrollTop += btn.getBoundingClientRect().top - y0; }); // closing keeps the button where it was
+  }]));
+  // "Back to top": the page title (and the jump buttons on Case Competitions), stopping just under the sticky bar on a phone
+  toTop = e => {
+    e.preventDefault(); const sc = e.currentTarget.closest('[data-scroller]'); if (!sc) return;
+    const t = sc.querySelector('[data-top]'), bar = sc.querySelector('.stage-bar');
+    const off = bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight + 10 : 0;
+    const y = t ? t.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - off : 0;
+    sc.scrollTo({ top: Math.max(0, y), behavior: this.calm ? 'auto' : 'smooth' });
+  };
   screens = [{ t: 'Home' }, { t: 'Map' }, { t: 'Passport' }];
   folders = [
     { t: 'Role', x: 'Placeholder — title, dates, and scope.' },
     { t: 'Work', x: 'Placeholder — what you were responsible for.' },
     { t: 'Takeaway', x: 'Placeholder — what it taught you about execution.' }];
   cta = {};
+  calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   componentDidMount() {
-    this.onResize = () => { const n = window.innerWidth < 760; if (n !== this.state.narrow) this.setState({ narrow: n }, () => this.syncInset()); else this.syncInset(); };
-    this.onKey = e => { if (e.key === 'Escape') this.select(null); };
+    this.onResize = () => { const n = window.innerWidth < 760; if (n !== this.state.narrow) this.setState({ narrow: n }, () => { this.syncInset(); this.syncPause(0); }); else this.syncInset(); };
+    this.onKey = e => { if (e.key === 'Escape' && !document.querySelector('.lb.is-open')) this.select(null); }; // Escape closes the full-screen photo first
     window.addEventListener('resize', this.onResize); window.addEventListener('keydown', this.onKey);
     this.onResize(); this.boot();
+    import(new URL('./lightbox.js', document.baseURI).href).then(m => { if (!this.dead) m.installLightbox(); });
   }
   componentDidUpdate(pp) {
     this.mountModules();
@@ -762,6 +851,7 @@ class Component extends DCLogic {
   mountModules() { // pages that draw themselves: the OPL dashboard and the skills board
     this.mountOne('dash', this.dashRef, './opl-dashboard.js', m => m.mountOplDashboard);
     this.mountOne('skills', this.skillsRef, './skills-board.js', m => m.mountSkillsBoard, { onGo: id => this.select(id) });
+    this.mountOne('gallery', this.galleryRef, './media-gallery.js', m => (el => import(new URL('./ballthrow-media.js', document.baseURI).href).then(l => m.mountMediaGallery(el, l.default))));
   }
   mountOne(key, ref, path, pick, opts) {
     const el = ref.current; this.mounted = this.mounted || {}; if (!el || el === this.mounted[key]) return; this.mounted[key] = el;
@@ -769,15 +859,24 @@ class Component extends DCLogic {
   }
   syncInset() {
     if (!this.api) return; const el = this.stageRef.current, s = this.state;
-    if (!el || !s.sel || s.sel === 'contact' || s.sel === 'cases' || s.sel === 'opl' || s.sel === 'skills') { this.api.setInset(0, 0); return; }
+    if (!el || !s.sel || s.narrow || s.sel === 'contact' || s.sel === 'cases' || s.sel === 'opl' || s.sel === 'skills') { this.api.setInset(0, 0); return; } // on a phone every page covers the screen, so the camera frames the object in the middle
     s.narrow ? this.api.setInset(0, el.offsetHeight - 30) : this.api.setInset(el.offsetWidth - 70, 0);
+  }
+  // pages that cover the whole scene (every page on a phone, the full pages on desktop) stop the 3D drawing once they are in place
+  covers(id) { return !!id && id !== 'profile' && (this.state.narrow || id === 'cases' || id === 'opl' || id === 'skills'); }
+  syncPause(delay) {
+    clearTimeout(this.pauseT); if (!this.api || !this.api.pause) return;
+    const id = this.state.sel; if (!this.covers(id)) { this.api.pause(false); return; }
+    this.pauseT = setTimeout(() => { if (this.state.sel === id && !this.dead) this.api.pause(true); }, delay);
   }
   select(id) {
     if (this.state.phase !== 'open' || !this.api) return;
+    clearTimeout(this.pauseT); if (this.api.pause) this.api.pause(false); // draw again before the camera moves back
     if (id === 'profile') { this.openProfile(); return; } // Profile is only the boarding pass: no panel, it opens straight into the pass
-    this.api.focus(id && id !== 'contact' && id !== 'cases' && id !== 'opl' && id !== 'skills' ? id : null); // full pages cover the bed, so the camera stays put
+    const camTo = id && id !== 'contact' && (this.state.narrow || (id !== 'cases' && id !== 'opl' && id !== 'skills')); // full pages cover the bed on desktop, so the camera stays put; on a phone the camera move opens every page
+    this.api.focus(camTo ? id : null);
     if (!id) { this.setState({ sel: null, menu: false }, () => this.syncInset()); return; }
-    this.setState({ shown: id, menu: false, study: false, screen: 0, folder: 0 }, () => requestAnimationFrame(() => this.setState({ sel: id }, () => this.syncInset())));
+    this.setState({ shown: id, menu: false, study: false, screen: 0, folder: 0, story: {} }, () => requestAnimationFrame(() => this.setState({ sel: id }, () => { this.syncInset(); this.syncPause(this.state.narrow ? 1300 : 700); })));
   }
   openProfile() { // the 3D pass rises toward the camera first, then the full pass pops in over the scene
     if (this.passOpen) return; this.passOpen = true;
@@ -790,7 +889,7 @@ class Component extends DCLogic {
     }).catch(() => { this.passOpen = false; });
   }
   open = () => { if (this.api) this.api.open(); };
-  goHome = () => { if (!this.api) return; this.api.setInset(0, 0); this.api.close(); };
+  goHome = () => { if (!this.api) return; clearTimeout(this.pauseT); if (this.api.pause) this.api.pause(false); this.api.setInset(0, 0); this.api.close(); };
   close = () => this.select(null);
   toggleMenu = () => this.setState(s => ({ menu: !s.menu }));
   onCta = () => { if (this.state.shown === 'opl') this.select('profile'); else this.setState(s => ({ study: !s.study })); };
@@ -801,7 +900,8 @@ class Component extends DCLogic {
     const wide = id === 'ftmotion' || id === 'usc'; // these panels take 75% of the screen
     const full = id === 'cases' || id === 'opl' || id === 'skills'; // these open as their own page over the bed
     return {
-      rootRef: this.rootRef, hostRef: this.hostRef, stageRef: this.stageRef, dashRef: this.dashRef, skillsRef: this.skillsRef,
+      rootRef: this.rootRef, hostRef: this.hostRef, stageRef: this.stageRef, dashRef: this.dashRef, skillsRef: this.skillsRef, galleryRef: this.galleryRef, toTop: this.toTop,
+      ...Object.fromEntries(this.storyKeys.flatMap(k => [[k + 'Open', !!s.story[k]], [k + 'Label', s.story[k] ? 'Show less' : 'Read the full story'], [k + 'Toggle', this.toggles[k]]])),
       loading: !s.ready,
       open: this.open, goHome: this.goHome, close: this.close, toggleMenu: this.toggleMenu, onCta: this.onCta,
       goProfile: () => this.select('profile'), goSkills: () => this.select('skills'), goContact: () => this.select('contact'), goOpl: () => this.select('opl'),
@@ -813,10 +913,13 @@ class Component extends DCLogic {
       menu: s.menu && open,
       stageMounted: !!id,
       stageOpacity: on ? '1' : '0', stagePE: on ? 'auto' : 'none',
-      stageShift: on ? 'translate(0px,0px)' : (full || s.narrow ? 'translate(0px,28px)' : 'translate(28px,0px)'),
-      stageTop: s.narrow && !full ? '42%' : '0px', stageW: s.narrow || full ? '100%' : (wide ? '75%' : 'min(620px, 56%)'),
-      stageBg: full ? 'radial-gradient(140% 90% at 50% 0%, #2a1b12 0%, #150e09 65%)' : s.narrow ? 'linear-gradient(180deg, rgba(20,13,9,0) 0px, rgba(20,13,9,.95) 40px)' : (wide ? 'linear-gradient(90deg, rgba(20,13,9,0) 0px, rgba(20,13,9,.94) 110px, rgba(20,13,9,.97) 100%)' : 'linear-gradient(90deg, rgba(20,13,9,0) 0%, rgba(20,13,9,.9) 20%, rgba(20,13,9,.96) 100%)'),
-      stagePad: full ? (s.narrow ? '116px 14px 40px' : '92px max(24px, calc((100% - 1140px) / 2)) 64px') : s.narrow ? '46px 18px 26px' : (wide ? '62px clamp(20px,3vw,40px) 18px clamp(76px,9vw,124px)' : '78px clamp(20px,3vw,40px) 32px clamp(76px,9vw,124px)'),
+      stageShift: on ? 'translate(0px,0px)' : (s.narrow ? (this.calm ? 'translate(0px,0px)' : 'translate(0px,100%)') : full ? 'translate(0px,28px)' : 'translate(28px,0px)'),
+      // on a phone the page slides up over the scene once the camera has moved to the object, and covers everything, nav included
+      stageTrans: !s.narrow ? 'opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1)' : this.calm ? 'opacity .2s ease' : on ? `transform .55s cubic-bezier(.2,.8,.2,1) ${id === 'contact' ? '.1s' : '.5s'}, opacity 0s linear ${id === 'contact' ? '.1s' : '.5s'}` : 'transform .4s cubic-bezier(.4,0,.8,.6), opacity 0s linear .4s',
+      stageZ: s.narrow ? '30' : 'auto',
+      stageTop: '0px', stageW: s.narrow || full ? '100%' : (wide ? '75%' : 'min(620px, 56%)'),
+      stageBg: s.narrow ? '#150e09' : full ? 'radial-gradient(140% 90% at 50% 0%, #2a1b12 0%, #150e09 65%)' : (wide ? 'linear-gradient(90deg, rgba(20,13,9,0) 0px, rgba(20,13,9,.94) 110px, rgba(20,13,9,.97) 100%)' : 'linear-gradient(90deg, rgba(20,13,9,0) 0%, rgba(20,13,9,.9) 20%, rgba(20,13,9,.96) 100%)'),
+      stagePad: s.narrow ? '0px 16px calc(40px + env(safe-area-inset-bottom))' : full ? '92px max(24px, calc((100% - 1140px) / 2)) 64px' : (wide ? '62px clamp(20px,3vw,40px) 18px clamp(76px,9vw,124px)' : '78px clamp(20px,3vw,40px) 32px clamp(76px,9vw,124px)'),
       isUsc: id === 'usc', isFt: id === 'ftmotion', isCases: id === 'cases', isOpl: id === 'opl', isSkills: id === 'skills', isContact: id === 'contact',
       items: this.items[id] || [],
       screenTitle: sc.t, screen0: s.screen === 0, screen1: s.screen === 1, screen2: s.screen === 2, screenCaption: (s.screen + 1) + ' / ' + this.screens.length + ' · ' + sc.t + ' · tap to flip',
