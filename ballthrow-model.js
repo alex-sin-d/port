@@ -6,8 +6,8 @@
 const MODEL = './assets/ballthrow-model.glb', STILL = './assets/ballthrow-model.webp';
 const SPEED = .3; // the real throw takes 1.4 seconds, too quick to follow
 const CSS = `
-.bm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 8px;font:600 11px/1.2 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9f}
-.bm-box{position:relative;aspect-ratio:16 / 10;overflow:hidden;border-radius:4px;background:#2a1b12;box-shadow:0 0 0 1px rgba(242,230,204,.16)}
+.bm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 8px;font:600 11px/1.2 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9f}
+.bm-box{position:relative;aspect-ratio:16 / 10;max-height:74vh;width:100%;margin:0 auto;overflow:hidden;border-radius:4px;background:#2a1b12;box-shadow:0 0 0 1px rgba(242,230,204,.16)}
 .bm-still,.bm-box canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .bm-still{object-fit:cover;pointer-events:none;transition:opacity .4s ease}
 .bm-box canvas{cursor:grab}.bm-box canvas:active{cursor:grabbing}

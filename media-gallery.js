@@ -7,9 +7,6 @@
 const NEAR = '200px'; // how close to the screen a tile gets before its video loads
 const CSS = `
 .mg-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 0;font:600 11px/1.2 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9f}
-.mg-note{display:grid;gap:4px;margin:10px 0 4px;padding:9px 0 0;border-top:1px solid rgba(242,230,204,.2)}
-.mg-note p{margin:0;max-width:84ch;font-size:14px;line-height:1.48;text-wrap:pretty}
-.mg-note .mg-head{margin:0}
 .mg{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px) / 4);align-items:start;gap:12px;margin:8px -2px 4px;padding:2px 2px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 2px;overscroll-behavior-x:contain;scrollbar-width:thin}
 .mg-item{display:grid;gap:8px;margin:0;scroll-snap-align:start;min-width:0}
 .mg-open{display:block;width:100%;margin:0;padding:0;border:0;border-radius:4px;background:none;cursor:zoom-in}
@@ -93,10 +90,8 @@ export function mountMediaGallery(host, items) {
   }
   // the clips are only some of the work: say so, in the same style as "The build" bar
   const head = document.createElement('div'); head.className = 'mg-head'; head.innerHTML = '<span>Early sessions</span><span>A few of many</span>';
-  // where the build is now, since the clips are older
-  const note = document.createElement('div'); note.className = 'mg-note';
-  note.innerHTML = `<div class="mg-head">Since these clips</div><p>These clips are already behind the build. The camera is tracking the ball now, and I'm tuning a Kalman filter to get a more accurate picture of where it's headed. The first axis of the full design is running, with a pillow on it to hit a real football. Next video: catching one.</p>`;
-  host.append(head, row, note);
+  // the note on where the build is now sits right under the row, in index.html, beside "Where it is now"
+  host.append(head, row);
   if (!vids.length) return;
 
   // The page scrolls inside its own box, not the window, so that box is the root: margins measured from the window would not reach past its edge.

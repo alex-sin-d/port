@@ -24,6 +24,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Hanken+Grotesk:wght@400..800&family=Young+Serif&display=swap" rel="stylesheet">
 <style>html,body{margin:0;height:100%;background:#140d09;overflow:hidden}a{color:#f2e6cc}a:hover{color:#d9a13b}@media (min-width:1024px){.landing-sub{max-width:none!important}}.tl-wrap{container-type:inline-size}@container (max-width:539px){.tl-links{order:4!important;justify-items:start!important;text-align:left!important;margin:14px 0 0!important}}@media (max-width:759px){.tl-links{order:4!important;justify-items:start!important;text-align:left!important;margin:14px 0 0!important}}.ct-icon{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease}.ct-row:hover .ct-icon,.ct-row:focus-visible .ct-icon{transform:translateY(-2px) rotate(0deg)!important;box-shadow:0 7px 14px rgba(33,19,11,.28),0 0 0 1px rgba(33,19,11,.08)!important}@media (prefers-reduced-motion:reduce){.ct-icon{transition:none}.ct-row:hover .ct-icon,.ct-row:focus-visible .ct-icon{transform:rotate(0deg)!important}}</style>
 <style>
+/* ===== ballThrow page ===== */
+.bt-label{font-weight:600;font-size:11px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9f}
+.bt-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0 0;border-top:1px solid rgba(242,230,204,.2);font-weight:600;font-size:11px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9f}
+.bt-now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));column-gap:40px;margin-top:6px}
+.bt-cell{display:grid;align-content:start;gap:4px;padding:9px 0;border-top:1px solid rgba(242,230,204,.2);font-size:14px;line-height:1.48;text-wrap:pretty}
+.bt-cell p{margin:0}
+.bt-gap,.bt-targets,.bt-two{display:grid;gap:14px;margin-top:26px}
+.bt-gap-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 48px;align-items:start}
+.bt-gap-text{display:grid;gap:18px;font-size:14px;line-height:1.48;text-wrap:pretty}
+.bt-golf{display:grid;gap:7px;padding:14px;border-radius:4px;background:rgba(242,230,204,.05);box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)}
+.bt-golf-row{display:grid;grid-template-columns:38px minmax(0,1fr) 46px;align-items:center;gap:10px;font-size:12.5px;color:#cdbf9f}
+.bt-golf-row i{display:block;height:12px;border-radius:2px;background:#5f7a62}
+.bt-golf-row + .bt-golf-row i{background:#c4673a}
+.bt-golf-row b{font:400 17px/1 'Young Serif',serif;color:#e6b85a}
+.bt-golf small,.bt-ladder small{font-size:12px;line-height:1.4;color:#a8987a}
+.bt-ladder small a{color:#cdbf9f}
+.bt-q{margin:0;font:400 clamp(21px,2vw,27px)/1.25 'Young Serif',serif;color:#f2e6cc;text-wrap:balance}
+.bt-ladder{display:grid;gap:10px}
+.bt-sub{font-size:13px;color:#cdbf9f}
+.bt-ladder ol{display:grid;margin:0;padding:0;list-style:none}
+.bt-ladder li{display:grid;grid-template-columns:clamp(110px,12vw,150px) minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:11px 0;border-top:1px solid rgba(242,230,204,.14)}
+.bt-ladder li b{font:400 clamp(20px,1.9vw,26px)/1 'Young Serif',serif;color:#e6d8b8;white-space:nowrap}
+.bt-ladder li span{display:grid;gap:2px;font-size:13px;line-height:1.35;color:#cdbf9f}
+.bt-ladder li em{font-style:normal;font-size:14.5px;color:#f2e6cc}
+.bt-ladder i{font-style:normal;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.bt-no{color:#cdbf9f;box-shadow:inset 0 0 0 1px rgba(242,230,204,.25)}
+.bt-yes{color:#21130b;background:#e6b85a}
+.bt-ladder li.bt-me{margin-top:6px;padding:13px 14px;border-top:0;border-radius:4px;background:rgba(196,103,58,.16);box-shadow:inset 0 0 0 1px rgba(230,184,90,.45)}
+.bt-ladder li.bt-me b{color:#e6b85a}
+.bt-track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 0;padding:0;list-style:none}
+.bt-track::before{content:"";position:absolute;left:7px;right:7px;top:7px;height:2px;background:repeating-linear-gradient(90deg,rgba(242,230,204,.35) 0 6px,transparent 6px 12px)}
+.bt-track li{position:relative;display:grid;gap:5px;padding-top:26px}
+.bt-track li::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#150e09;box-shadow:0 0 0 2px #c4673a}
+.bt-track li.is-start::before{background:#c4673a}
+.bt-track b{font:400 clamp(22px,2.2vw,30px)/1 'Young Serif',serif;color:#e6b85a}
+.bt-track span{font-size:14px;line-height:1.4;color:#e6d8b8;text-wrap:balance}
+.bt-two-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;margin-top:4px}
+.bt-card{display:grid;align-content:start;gap:3px;padding:16px 18px 18px;border-radius:4px;background:rgba(242,230,204,.05);box-shadow:inset 0 0 0 1px rgba(242,230,204,.12)}
+.bt-card-k{font:500 20px/1.1 'Caveat',cursive;color:#d9a13b}
+.bt-card-t{margin-bottom:8px;font:400 24px/1.1 'Young Serif',serif;color:#f2e6cc}
+.bt-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.bt-list li{position:relative;padding-left:17px;font-size:14px;line-height:1.48;text-wrap:pretty}
+.bt-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#c4673a}
+.bt-cols{display:block;columns:2 320px;column-gap:40px;font-size:14px;line-height:1.48;text-wrap:pretty}
+.bt-cols > span{display:block;margin:0 0 8px;break-inside:avoid}
+@media (max-width:899px){.bt-gap-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:759px){.bt-track{grid-template-columns:minmax(0,1fr);gap:16px}.bt-track::before{left:5px;right:auto;top:6px;bottom:6px;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgba(242,230,204,.35) 0 6px,transparent 6px 12px)}.bt-track li{padding:0 0 0 26px}.bt-ladder li{grid-template-columns:minmax(0,1fr) auto}.bt-ladder li b{grid-column:1 / -1}.bt-head > span + span{display:none}}
 /* ===== phones (under 760px) ===== */
 @media (min-width:760px){.m-only{display:none!important}}
 [data-scroller]:has([data-case]){overflow-anchor:none}
@@ -231,53 +278,83 @@
               </div>
               </div>
             </div>
-            <div ref="{{ modelRef }}" class="bm-host" style="--o:4"></div>
-            <div ref="{{ galleryRef }}" class="mg-host" style="--o:4"></div>
-            <div class="st" style="--o:10; display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2); margin-top:12px">
-              <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Why I&#39;m building it</span>
+            <div class="st" style="--o:10; display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2); margin-top:18px">
+              <span class="bt-label">Why I&#39;m building it</span>
               <span style="display:grid; gap:8px; max-width:84ch; font-size:14px; line-height:1.48; text-wrap:pretty"><span>ballThrow has been my baby. I&#39;ve always been a football guy. I throw a football around my room constantly, and there&#39;s something about having a football in my hands that brings out the best in me.</span><span>I wanted something on my wall that could catch it. Then I watched Mark Rober&#39;s soccer video, where motors and a camera predict where the ball is going. That made it feel possible, and I started figuring out how I could build something similar for football.</span></span>
             </div>
-            <div class="st" style="--o:10; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px">
-              <div style="display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
-                <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">The gap</span>
-                <span style="display:grid; gap:8px; font-size:14px; line-height:1.48; text-wrap:pretty"><span>Golf has the home sim. People pay tens of thousands for the immersion. Football at home is still largely a net or a target: no one to throw to, nothing that actually catches, and every throw ends with a walk.</span><span>Through my market research, I couldn&#39;t find a home football simulator where you could throw a real football and have the system track its movement, let alone catch it and return it to you. The comparable systems I found were designed for professional use.</span><span>A thrower doesn&#39;t need an entire field to practice. What if a wall was enough?</span></span>
+            <div ref="{{ modelRef }}" class="bm-host" style="--o:4"></div>
+            <div ref="{{ galleryRef }}" class="mg-host" style="--o:4"></div>
+            <div class="bt-now" style="--o:4">
+              <div class="bt-cell">
+                <span class="bt-label">Since these clips</span>
+                <p>These clips are already behind the build. The camera is tracking the ball now, and I&#39;m tuning a Kalman filter to get a more accurate picture of where it&#39;s headed. The first axis of the full design is running, with a pillow on it to hit a real football. Next video: catching one.</p>
               </div>
-              <div style="display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
-                <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Accelerator targets</span>
-                <span style="font-size:14px; line-height:1.48; text-wrap:pretty">Jan 11 to Apr 8: a first automatic catch by February, a two-axis catch by March and 50 waitlist sign-ups by April.</span>
-              </div>
-            </div>
-            <div class="st" style="--o:10; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px">
-              <div style="display:grid; align-content:start; gap:8px; padding:9px 0 4px; border-top:1px solid rgba(242,230,204,.2)">
-                <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Engineering</span>
-                <ul style="display:grid; gap:8px; margin:0; padding:0; list-style:none">
-                  <li style="display:grid; grid-template-columns:6px minmax(0, 1fr); gap:11px; align-items:start"><span aria-hidden="true" style="width:6px; height:6px; margin-top:8px; border-radius:50%; background:#c4673a"></span><span style="font-size:14px; line-height:1.48; text-wrap:pretty">I designed the two-axis frame in Fusion 360. I checked the catch and speed math in MATLAB Simscape, then sized the motors and belts around it. A 40-tooth pulley roughly doubles how fast the catcher moves.</span></li>
-                  <li style="display:grid; grid-template-columns:6px minmax(0, 1fr); gap:11px; align-items:start"><span aria-hidden="true" style="width:6px; height:6px; margin-top:8px; border-radius:50%; background:#c4673a"></span><span style="font-size:14px; line-height:1.48; text-wrap:pretty">I&#39;m building the vision system now, using OpenCV and a Kalman filter to estimate the ball&#39;s trajectory from its first few frames and give the catcher a head start.</span></li>
-                  <li style="display:grid; grid-template-columns:6px minmax(0, 1fr); gap:11px; align-items:start"><span aria-hidden="true" style="width:6px; height:6px; margin-top:8px; border-radius:50%; background:#c4673a"></span><span style="font-size:14px; line-height:1.48; text-wrap:pretty">The one-axis prototype moves on command. I designed its fused 24 V power. I also set the bench test: how far each throw lands from the catcher&#39;s centre. That tells a steady miss apart from a random one.</span></li>
-                </ul>
-              </div>
-              <div style="display:grid; align-content:start; gap:8px; padding:9px 0 4px; border-top:1px solid rgba(242,230,204,.2)">
-                <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Business</span>
-                <ul style="display:grid; gap:8px; margin:0; padding:0; list-style:none">
-                  <li style="display:grid; grid-template-columns:6px minmax(0, 1fr); gap:11px; align-items:start"><span aria-hidden="true" style="width:6px; height:6px; margin-top:8px; border-radius:50%; background:#c4673a"></span><span style="font-size:14px; line-height:1.48; text-wrap:pretty">19 customer interviews shifted my focus from quarterbacks to households that already own a golf sim. What stood out was that immersion, not price alone, seemed to drive interest in the product.</span></li>
-                  <li style="display:grid; grid-template-columns:6px minmax(0, 1fr); gap:11px; align-items:start"><span aria-hidden="true" style="width:6px; height:6px; margin-top:8px; border-radius:50%; background:#c4673a"></span><span style="font-size:14px; line-height:1.48; text-wrap:pretty">My financial model estimates a 2 to 9 month payback period on a CA$4,500 commercial installation, depending on how many additional football hours a venue books.</span></li>
-                  <li style="display:grid; grid-template-columns:6px minmax(0, 1fr); gap:11px; align-items:start"><span aria-hidden="true" style="width:6px; height:6px; margin-top:8px; border-radius:50%; background:#c4673a"></span><span style="font-size:14px; line-height:1.48; text-wrap:pretty">Projected gross margins range from 52 to 76% through dealer distribution, based on estimated unit costs at pilot and scaled production volumes.</span></li>
-                </ul>
+              <div class="bt-cell st">
+                <span class="bt-label">Where it is now</span>
+                <span style="display:grid; gap:8px"><span>The camera can see the ball and the carriage moves to meet it. For now, the catcher is a pillow strapped to the carriage. Sometimes the ball hits it, sometimes it doesn&#39;t. I&#39;m still working on getting that consistent.</span><span>The real catcher is next, and it&#39;s probably the hardest part. I underestimated how difficult the original catcher design would be. The foam has to trap the ball but still let it in. That&#39;s what I&#39;m prototyping now.</span><span>The second axis will reuse much of what I&#39;ve already developed, including the wiring approach and the 3D-printed mounting plates.</span></span>
               </div>
             </div>
-            <div class="st" style="--o:10; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap:40px">
-              <div style="display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
-                <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">What went wrong</span>
-                <span style="display:grid; gap:8px; font-size:14px; line-height:1.48; text-wrap:pretty"><span>My first CAD was wrong. A lot of the engineering was well past what I knew as a CS student. I was working through the calculations myself, using a combination of online resources, Reddit discussions and AI tools like Claude and ChatGPT to cross-check my work. But I quickly learned that getting two AI tools to agree isn&#39;t the same as knowing the math is right.</span><span>That&#39;s when I reached out to the engineering department at USask. The professors helped me understand where I&#39;d gone wrong and introduced me to MATLAB and Simscape to model the mechanical system and validate my physics calculations more systematically.</span><span>The frame was wrong too. I&#39;d assumed the wheels would fit T-slot rails the same way they fit V-slot rails. They didn&#39;t.</span><span>My second parts list got checked by a lot more people before I ordered it.</span></span>
+            <section class="bt-gap st" style="--o:10" aria-label="The gap">
+              <div class="bt-head"><span>The gap</span><span>From my market research</span></div>
+              <div class="bt-gap-grid">
+                <div class="bt-gap-text">
+                  <span style="display:grid; gap:8px"><span>Golf has the home sim. People pay tens of thousands for the immersion. Football at home is still largely a net or a target: no one to throw to, nothing that actually catches, and every throw ends with a walk.</span><span>Through my market research, I couldn&#39;t find a home football simulator where you could throw a real football and have the system track its movement, let alone catch it and return it to you. The comparable systems I found were designed for professional use.</span></span>
+                  <div class="bt-golf" role="img" aria-label="US simulator and screen golf users grew from 3.8 million in 2015 to 8.1 million in 2024">
+                    <div class="bt-golf-row"><span>2015</span><i style="width:46.9%"></i><b>3.8M</b></div>
+                    <div class="bt-golf-row"><span>2024</span><i style="width:100%"></i><b>8.1M</b></div>
+                    <small>US simulator and screen-golf users · National Golf Foundation, 2025</small>
+                  </div>
+                  <p class="bt-q">A thrower doesn&#39;t need an entire field to practice. What if a wall was enough?</p>
+                </div>
+                <div class="bt-ladder">
+                  <span class="bt-sub">What people already pay for football and golf at home</span>
+                  <ol>
+                    <li><b>US$34</b><span><em>Passback rebound ball</em>Bounces back off a wall</span><i class="bt-no">No catch</i></li>
+                    <li><b>US$155</b><span><em>SKLZ Quickster target</em>A net to aim at</span><i class="bt-no">No catch</i></li>
+                    <li><b>US$3,500</b><span><em>TruGolf MultiSport add-on</em>Screen games inside a golf sim</span><i class="bt-no">No catch</i></li>
+                    <li><b>US$4,195</b><span><em>JUGS launcher</em>Throws to you, so you&#39;re the receiver</span><i class="bt-no">No catch</i></li>
+                    <li><b>US$44,900</b><span><em>Full Swing sim room</em>The full golf setup</span><i class="bt-no">Golf only</i></li>
+                    <li class="bt-me"><b>ballThrow</b><span><em>A catcher on your wall</em>Moves to wherever you throw</span><i class="bt-yes">The catch</i></li>
+                  </ol>
+                  <small>Advertised prices seen Nov 22, 2026. <a href="https://ballthrow.alexsindhwani.com/market-research.html" target="_blank" rel="noopener">Sources in the market research ↗</a></small>
+                </div>
               </div>
-              <div style="display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
-                <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Where it is now</span>
-                <span style="display:grid; gap:8px; font-size:14px; line-height:1.48; text-wrap:pretty"><span>The camera can see the ball and the carriage moves to meet it. For now, the catcher is a pillow strapped to the carriage. Sometimes the ball hits it, sometimes it doesn&#39;t. I&#39;m still working on getting that consistent.</span><span>The real catcher is next, and it&#39;s probably the hardest part. I underestimated how difficult the original catcher design would be. The foam has to trap the ball but still let it in. That&#39;s what I&#39;m prototyping now.</span><span>The second axis will reuse much of what I&#39;ve already developed, including the wiring approach and the 3D-printed mounting plates.</span></span>
-              </div>
-            </div>
-            <div class="st" style="--o:10; display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2)">
-              <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Building it and selling it are different problems</span>
+            </section>
+            <section class="bt-targets st" style="--o:10" aria-label="Accelerator targets">
+              <div class="bt-head"><span>Accelerator targets</span><span>Jan 11 to Apr 8</span></div>
+              <ol class="bt-track">
+                <li class="is-start"><b>Jan 11</b><span>Western Accelerator starts</span></li>
+                <li><b>Feb</b><span>First automatic catch</span></li>
+                <li><b>Mar</b><span>Two-axis catch</span></li>
+                <li><b>Apr 8</b><span>50 waitlist sign-ups</span></li>
+              </ol>
+            </section>
+            <section class="bt-two st" style="--o:10" aria-label="Building it and selling it">
+              <div class="bt-head"><span>Building it and selling it are different problems</span></div>
               <span style="display:grid; gap:8px; max-width:84ch; font-size:14px; line-height:1.48; text-wrap:pretty"><span>The more time I spend on ballThrow, the more I realize I&#39;m solving two very different problems. I need to build something that can reliably catch a football, but I also need to understand who would actually pay for it and why.</span><span>Getting the engineering right doesn&#39;t automatically mean I&#39;ve built a business. That&#39;s what makes this project so interesting to me. I have to figure out both sides.</span></span>
+              <div class="bt-two-grid">
+                <div class="bt-card">
+                  <span class="bt-card-k">Building it</span><span class="bt-card-t">Engineering</span>
+                  <ul class="bt-list">
+                    <li>I designed the two-axis frame in Fusion 360. I checked the catch and speed math in MATLAB Simscape, then sized the motors and belts around it. A 40-tooth pulley roughly doubles how fast the catcher moves.</li>
+                    <li>I&#39;m building the vision system now, using OpenCV and a Kalman filter to estimate the ball&#39;s trajectory from its first few frames and give the catcher a head start.</li>
+                    <li>The one-axis prototype moves on command. I designed its fused 24 V power. I also set the bench test: how far each throw lands from the catcher&#39;s centre. That tells a steady miss apart from a random one.</li>
+                    <li>I run Claude Code and Codex like a small build team, each one on its own scoped task. When one of them keeps making the same mistake, I turn it into a lint rule, so the fix becomes a deterministic check instead of something I have to catch by hand.</li>
+                  </ul>
+                </div>
+                <div class="bt-card">
+                  <span class="bt-card-k">Selling it</span><span class="bt-card-t">Business</span>
+                  <ul class="bt-list">
+                    <li>19 customer interviews shifted my focus from quarterbacks to households that already own a golf sim. What stood out was that immersion, not price alone, seemed to drive interest in the product.</li>
+                    <li>My financial model estimates a 2 to 9 month payback period on a CA$4,500 commercial installation, depending on how many additional football hours a venue books.</li>
+                    <li>Projected gross margins range from 52 to 76% through dealer distribution, based on estimated unit costs at pilot and scaled production volumes.</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+            <div class="st" style="--o:10; display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2); margin-top:18px">
+              <span class="bt-label">What went wrong</span>
+              <span class="bt-cols"><span>My first CAD was wrong. A lot of the engineering was well past what I knew as a CS student. I was working through the calculations myself, using a combination of online resources, Reddit discussions and AI tools like Claude and ChatGPT to cross-check my work. But I quickly learned that getting two AI tools to agree isn&#39;t the same as knowing the math is right.</span><span>That&#39;s when I reached out to the engineering department at USask. The professors helped me understand where I&#39;d gone wrong and introduced me to MATLAB and Simscape to model the mechanical system and validate my physics calculations more systematically.</span><span>The frame was wrong too. I&#39;d assumed the wheels would fit T-slot rails the same way they fit V-slot rails. They didn&#39;t.</span><span>My second parts list got checked by a lot more people before I ordered it.</span></span>
             </div>
             <div class="st" style="--o:10; display:grid; gap:5px; padding:10px 0; border-top:1px solid rgba(242,230,204,.2); font-size:13.5px; line-height:1.5; color:#e6d8b8"><span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Skills and tools</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Engineering &amp; Technology</span>Fusion 360 · MATLAB Simscape · OpenCV · Kalman filtering · Raspberry Pi Pico 2 W · Closed-loop steppers · Belt drives · 3D printing</span><span><span style="margin-right:10px; font-weight:600; color:#f2e6cc">Business &amp; Strategy</span>Customer discovery · Market sizing · Unit economics · Go-to-market strategy · Supplier sourcing</span></div>
             <button type="button" class="story-btn m-only" data-story-toggle="ft" aria-expanded="{{ ftOpen }}" onClick="{{ ftToggle }}" style="--o:20"><span>{{ ftLabel }}</span><span aria-hidden="true" class="story-chev">↓</span></button>
@@ -863,11 +940,12 @@ class Component extends DCLogic {
   }
   syncInset() {
     if (!this.api) return; const el = this.stageRef.current, s = this.state;
-    if (!el || !s.sel || s.narrow || s.sel === 'contact' || s.sel === 'cases' || s.sel === 'opl' || s.sel === 'skills') { this.api.setInset(0, 0); return; } // on a phone every page covers the screen, so the camera frames the object in the middle
+    if (!el || !s.sel || s.narrow || s.sel === 'contact' || this.isFull(s.sel)) { this.api.setInset(0, 0); return; } // on a phone every page covers the screen, so the camera frames the object in the middle
     s.narrow ? this.api.setInset(0, el.offsetHeight - 30) : this.api.setInset(el.offsetWidth - 70, 0);
   }
   // pages that cover the whole scene (every page on a phone, the full pages on desktop) stop the 3D drawing once they are in place
-  covers(id) { return !!id && id !== 'profile' && (this.state.narrow || id === 'cases' || id === 'opl' || id === 'skills'); }
+  isFull(id) { return id === 'cases' || id === 'opl' || id === 'skills' || id === 'ftmotion'; } // these open as their own page over the bed
+  covers(id) { return !!id && id !== 'profile' && (this.state.narrow || this.isFull(id)); }
   syncPause(delay) {
     clearTimeout(this.pauseT); if (!this.api || !this.api.pause) return;
     const id = this.state.sel; if (!this.covers(id)) { this.api.pause(false); return; }
@@ -877,7 +955,7 @@ class Component extends DCLogic {
     if (this.state.phase !== 'open' || !this.api) return;
     clearTimeout(this.pauseT); if (this.api.pause) this.api.pause(false); // draw again before the camera moves back
     if (id === 'profile') { this.openProfile(); return; } // Profile is only the boarding pass: no panel, it opens straight into the pass
-    const camTo = id && id !== 'contact' && (this.state.narrow || (id !== 'cases' && id !== 'opl' && id !== 'skills')); // full pages cover the bed on desktop, so the camera stays put; on a phone the camera move opens every page
+    const camTo = id && id !== 'contact' && (this.state.narrow || !this.isFull(id)); // full pages cover the bed on desktop, so the camera stays put; on a phone the camera move opens every page
     this.api.focus(camTo ? id : null);
     if (!id) { this.setState({ sel: null, menu: false }, () => this.syncInset()); return; }
     this.setState({ shown: id, menu: false, study: false, screen: 0, folder: 0, story: {} }, () => requestAnimationFrame(() => this.setState({ sel: id }, () => { this.syncInset(); this.syncPause(this.state.narrow ? 1300 : 700); })));
@@ -901,8 +979,8 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, id = s.shown, land = s.phase === 'landing', open = s.phase === 'open', on = open && !!s.sel, sc = this.screens[s.screen], fd = this.folders[s.folder];
     const tabBg = i => s.folder === i ? '#ecd9a8' : '#c9ad74';
-    const wide = id === 'ftmotion' || id === 'usc'; // these panels take 75% of the screen
-    const full = id === 'cases' || id === 'opl' || id === 'skills'; // these open as their own page over the bed
+    const wide = id === 'usc'; // this panel takes 75% of the screen
+    const full = this.isFull(id);
     return {
       rootRef: this.rootRef, hostRef: this.hostRef, stageRef: this.stageRef, dashRef: this.dashRef, skillsRef: this.skillsRef, modelRef: this.modelRef, galleryRef: this.galleryRef, toTop: this.toTop,
       ...Object.fromEntries(this.storyKeys.flatMap(k => [[k + 'Open', !!s.story[k]], [k + 'Label', s.story[k] ? 'Show less' : 'Read the full story'], [k + 'Toggle', this.toggles[k]]])),
