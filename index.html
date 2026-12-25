@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.184.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.184.0/examples/jsm/"}}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -230,6 +231,7 @@
               </div>
               </div>
             </div>
+            <div ref="{{ modelRef }}" class="bm-host" style="--o:4"></div>
             <div ref="{{ galleryRef }}" class="mg-host" style="--o:4"></div>
             <div class="st" style="--o:10; display:grid; align-content:start; gap:4px; padding:9px 0; border-top:1px solid rgba(242,230,204,.2); margin-top:12px">
               <span style="font-weight:600; font-size:11px; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:#cdbf9f">Why I&#39;m building it</span>
@@ -790,6 +792,7 @@ class Component extends DCLogic {
   stageRef = React.createRef();
   dashRef = React.createRef();
   skillsRef = React.createRef();
+  modelRef = React.createRef();
   galleryRef = React.createRef();
   items = {};
   // "Read the full story": one switch per page or case. The button sits after the story, so opening it reveals the text right where the button was
@@ -851,6 +854,7 @@ class Component extends DCLogic {
   mountModules() { // pages that draw themselves: the OPL dashboard and the skills board
     this.mountOne('dash', this.dashRef, './opl-dashboard.js', m => m.mountOplDashboard);
     this.mountOne('skills', this.skillsRef, './skills-board.js', m => m.mountSkillsBoard, { onGo: id => this.select(id) });
+    this.mountOne('model', this.modelRef, './ballthrow-model.js', m => m.mountBallthrowModel);
     this.mountOne('gallery', this.galleryRef, './media-gallery.js', m => (el => import(new URL('./ballthrow-media.js', document.baseURI).href).then(l => m.mountMediaGallery(el, l.default))));
   }
   mountOne(key, ref, path, pick, opts) {
@@ -900,7 +904,7 @@ class Component extends DCLogic {
     const wide = id === 'ftmotion' || id === 'usc'; // these panels take 75% of the screen
     const full = id === 'cases' || id === 'opl' || id === 'skills'; // these open as their own page over the bed
     return {
-      rootRef: this.rootRef, hostRef: this.hostRef, stageRef: this.stageRef, dashRef: this.dashRef, skillsRef: this.skillsRef, galleryRef: this.galleryRef, toTop: this.toTop,
+      rootRef: this.rootRef, hostRef: this.hostRef, stageRef: this.stageRef, dashRef: this.dashRef, skillsRef: this.skillsRef, modelRef: this.modelRef, galleryRef: this.galleryRef, toTop: this.toTop,
       ...Object.fromEntries(this.storyKeys.flatMap(k => [[k + 'Open', !!s.story[k]], [k + 'Label', s.story[k] ? 'Show less' : 'Read the full story'], [k + 'Toggle', this.toggles[k]]])),
       loading: !s.ready,
       open: this.open, goHome: this.goHome, close: this.close, toggleMenu: this.toggleMenu, onCta: this.onCta,
