@@ -8,6 +8,9 @@ A static site with no backend and no build step. `index.html` is the whole page,
 - `support.js`: the small runtime that turns `index.html` into the live page
 - `printer-scene.js`: the 3D printer and the objects on the bed
 - `profile-pass.js`, `skills-board.js`, `opl-dashboard.js`: the boarding pass, the skills board and the OPL dashboard
+- `ballthrow-model.js`: the 3D model on the ballThrow page (`assets/ballthrow-loop.glb.gz`)
+- `assets/fonts/`: Geist, the font on the ballThrow page
+- `ballthrow-media.js`, `media-gallery.js`: the ballThrow clips, linked from Cloudflare R2, and the row that shows them
 - `assets/`: photos, decks, case packets, the tab icon and the link preview image
 - `stickers/`: the stickers on the printer
 
