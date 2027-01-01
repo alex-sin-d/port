@@ -10,6 +10,6 @@ const R2 = 'https://pub-0a891d4948ba40c2919c836ce27a389b.r2.dev/';
 export default [
   { file: R2 + 'ballthrow-repeat.mp4', type: 'video', thumb: 'assets/thumb-repeat.webp', caption: 'Getting used to controlling it from my laptop, testing stops and speed' },
   { file: R2 + 'ballthrow-build.mp4', type: 'video', thumb: 'assets/thumb-build.webp', start: 9.05, caption: 'Construction of the first bit of Proto 1' },
-  { file: R2 + 'ballthrow-testing.mp4', type: 'video', thumb: 'assets/thumb-testing.webp', start: 10.7, caption: 'Trying to get more RPM out of my stepper motor' },
+  { file: R2 + 'ballthrow-testing.mp4', type: 'video', thumb: 'assets/thumb-testing.webp', start: 10.2, caption: 'Trying to get more RPM out of my stepper motor' },
   { file: R2 + 'ballthrow-code.mp4', type: 'video', thumb: 'assets/thumb-code.webp', start: 6.42, caption: 'One of many software days spent on this' },
 ];
